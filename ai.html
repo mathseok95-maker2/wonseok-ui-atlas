@@ -1,0 +1,985 @@
+<meta charset=utf-8><style>
+/* VOICE: 밝은 전시장 — 깔끔하고 전문적이되 카드는 수집하고 싶을 만큼 화려하게
+   IDEA: 회전 진열대(원형 카드 링)에 꽂힌 트레이딩 카드 컬렉션
+   PICTURE: 살짝 내려다본 원형 링 — 앞줄은 카드 앞면, 뒷줄은 분류색 뒷면이 보임
+   COLOUR and TYPE: 쿨 화이트 바탕, 먹색 글씨, 코발트 포인트, 현재 카드 분류색이 배경 오로라로 번짐 / Noto Sans KR 900 + JetBrains Mono
+   LAYOUT: 상단 바 → 제목 → 링 → 캡션 → 타임라인 미니맵 → 필터 → 전체 목록 → 사용법 → 바닥글 */
+@property --hue{syntax:'<color>';inherits:true;initial-value:#e4002b}
+:root{color-scheme:light;--bg:#f3f4f7;--ink:#121318;--mut:#666a76;--line:#e2e4ea;--card:#fff;--acc:#2f5bff;--sur:#fff;--soft:#f3f4f7;--ink2:#3e414b;--star:#2f5bff;--wood:#b48a60;--cw:clamp(168px,17vw,232px);--hue:#e4002b;transition:--hue .8s ease}
+
+html[data-theme=sage]{--wood:#9e8a62;--bg:#f7f8f2;--ink:#283d33;--mut:#7d8a7b;--line:#dbe6ca;--sur:#fdfdf9;--soft:#eaf0df;--ink2:#536d55;--acc:#4f7d57;--star:#b4c176}
+html[data-theme=lavender]{--wood:#a08a80;--bg:#f6f4fa;--ink:#2f2a42;--mut:#857e9c;--line:#ddd3ee;--sur:#fdfcff;--soft:#ece6f6;--ink2:#5e5578;--acc:#7a5fb5;--star:#c3a9e8}
+html[data-theme=ocean]{--wood:#93806b;--bg:#f2f7f9;--ink:#1f3442;--mut:#768d9b;--line:#cfe2ec;--sur:#fcfeff;--soft:#e3eff5;--ink2:#4b6577;--acc:#3f86b4;--star:#8fc6e0}
+html[data-theme=peach]{--wood:#b8875f;--bg:#fbf5f0;--ink:#43302a;--mut:#9c8276;--line:#f0d8c8;--sur:#fffcfa;--soft:#f8e8dd;--ink2:#7a5a4c;--acc:#d9663c;--star:#f2b38a}
+html[data-theme=night]{--wood:#5a4532;color-scheme:dark;--bg:#121826;--ink:#e6ecf5;--mut:#8592aa;--line:#2c3850;--sur:#1a2234;--soft:#222c42;--ink2:#b5c0d4;--acc:#7fb2ff;--star:#ffd27a}
+html[data-theme=night] .aur::after{background-image:radial-gradient(#ffffff12 1px,transparent 1px)}
+body,.tb,.cap,.hbtn,.btn,.ovs,.sheet{transition:background-color .35s,color .35s,border-color .35s}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+p,dd,li,h1,h2,h3{text-wrap:pretty}
+code,.cd,.cd2,.it s{word-break:break-all}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.aur{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 40vw at 50% 38%,color-mix(in srgb,var(--hue) 16%,transparent),transparent 70%),radial-gradient(40vw 30vw at 12% 8%,var(--sur),transparent 70%),radial-gradient(50vw 30vw at 90% 90%,color-mix(in srgb,var(--hue) 8%,transparent),transparent 70%),var(--bg)}
+.aur::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#12131810 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 70%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px max(4vw,16px)}
+.logo{all:unset;cursor:pointer;font-weight:900;font-size:15px;display:flex;align-items:center;gap:10px;border-radius:12px;padding:2px 6px 2px 2px}
+.logo:focus-visible{outline:2px solid var(--acc)}
+.logo img,.logo .st{flex:none}
+.logo img{width:34px;height:34px;image-rendering:pixelated}
+.logo img.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+.logo .nm{display:flex;align-items:center;gap:7px;font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:17px;letter-spacing:-.045em;line-height:1}
+.logo .st{width:14px;height:14px;color:var(--star);transition:color .35s,transform .45s}
+.logo:hover .st{transform:rotate(45deg)}
+@keyframes bump{40%{transform:scale(1.25) rotate(-8deg)}}
+.tst{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);font-size:13.5px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(4px)}
+.blog{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,var(--sur));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--sur));color:var(--ink);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.blog b{font-weight:700}
+.blog span{color:var(--acc);transition:transform .2s}
+.blog:hover span{transform:translate(2px,-2px)}
+.qrbox{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.shr{padding:34px 38px 36px!important}.shr h3.sec{font-size:clamp(26px,3vw,34px)}.shr .sub{font-size:16px}
+.shr .qrbox{grid-template-columns:min(360px,42dvh) 1fr;gap:40px;margin-top:10px}
+.shr .qrbox b{font-size:24px;font-weight:900}.shr .qrbox .u{font-size:15px;margin:10px 0 18px}
+.shr .qrbox .q{padding:16px;border-radius:22px}.shr .btn.pri{min-height:52px;padding:0 26px;font-size:16px}
+@media(max-width:700px){.shr{padding:22px!important}.shr .qrbox{grid-template-columns:1fr;gap:16px}.shr .qrbox .q{width:min(280px,100%);margin:0 auto}}
+.qrbox .q{background:#fff;border-radius:16px;padding:10px;border:1px solid var(--line)}
+.qrbox .u{font:500 13px/1.5 "JetBrains Mono",monospace;color:var(--mut);word-break:break-all;margin:6px 0 12px}
+@media(max-width:600px){.qrbox{grid-template-columns:1fr;justify-items:center;text-align:center}.qrbox .q{width:200px}}
+.mark{font-size:12.5px;color:var(--mut);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sur)}
+.mark b{color:var(--ink);font-weight:700}
+.hero{text-align:center;padding:4px max(4vw,16px) 0}
+h1{font-weight:900;font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:0;letter-spacing:-.03em;text-wrap:balance}
+h1 span{color:var(--acc)}
+.lead{color:var(--mut);margin:10px auto 0;max-width:56ch;font-size:16px}
+/* 링 */
+.stage{position:relative;height:calc(var(--cw)*2.62);perspective:1900px;perspective-origin:50% 28%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.stage.drag{cursor:grabbing}
+.floor{position:absolute;left:50%;top:66%;width:min(92vw,1100px);height:calc(var(--cw)*.9);transform:translateX(-50%);background:radial-gradient(closest-side,#1213181f,transparent);filter:blur(6px);pointer-events:none}
+.ring{position:absolute;left:50%;top:41%;transform-style:preserve-3d;will-change:transform}
+.c{position:absolute;width:var(--cw);height:calc(var(--cw)*1.38);left:calc(var(--cw)/-2);top:calc(var(--cw)*-.69);transform-style:preserve-3d}
+.fa,.ba{position:absolute;inset:0;border-radius:calc(var(--cw)*.085);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.ba{transform:rotateY(180deg)}
+.sh{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;border-radius:inherit}
+/* 카드 앞면 */
+.fa{--ink:#121318;--mut:#666a76;color:var(--ink);background:var(--card);box-shadow:0 1px 0 #fff inset,0 0 0 1px #12131812,0 18px 40px -18px #12131855;display:flex;flex-direction:column;container-type:inline-size}
+.em{position:relative;height:44%;margin:5cqw 5cqw 0;border-radius:6cqw;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--k) 22%,#fff),color-mix(in srgb,var(--k) 6%,#fff))}
+.em::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--k) 30%,transparent) 1.2px,transparent 1.3px);background-size:9cqw 9cqw;opacity:.55}
+.em::after{content:"";position:absolute;width:70cqw;height:70cqw;border-radius:50%;right:-25cqw;top:-30cqw;background:color-mix(in srgb,var(--k) 16%,transparent)}
+.em svg{position:relative;z-index:1;width:28cqw;height:28cqw;color:var(--k);filter:drop-shadow(0 4cqw 5cqw color-mix(in srgb,var(--k) 35%,transparent))}
+.em .no{position:absolute;left:4cqw;top:3.5cqw;font:500 4.6cqw/1 "JetBrains Mono",monospace;color:color-mix(in srgb,var(--k) 70%,#000);z-index:1}
+.em .tg{position:absolute;right:4cqw;top:3cqw;z-index:1;font-size:4.4cqw;font-weight:700;background:#fff;color:var(--k);padding:1cqw 3cqw;border-radius:9cqw}
+.bd{padding:5cqw 6cqw 0;display:flex;flex-direction:column;flex:1}
+.tt{font-weight:900;font-size:9.6cqw;line-height:1.18;letter-spacing:-.03em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd{font:500 4.4cqw/1.3 "JetBrains Mono",monospace;color:var(--mut);margin-top:1.6cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds{font-size:5cqw;line-height:1.45;color:#3e414b;margin-top:2.6cqw;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.ft{margin-top:auto;padding:0 0 5cqw;display:flex;gap:1.6cqw;flex-wrap:wrap}
+.bg{font-size:4.2cqw;font-weight:700;padding:.8cqw 2.6cqw;border-radius:9cqw;background:#f0f1f4;color:#4a4d57}
+.bg.r{background:var(--acc);color:#fff}
+.bg.o{background:var(--ink);color:#fff}
+/* 카드 뒷면 */
+.ba{background:linear-gradient(155deg,color-mix(in srgb,var(--k) 88%,#fff),color-mix(in srgb,var(--k) 80%,#000));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9%;container-type:inline-size;box-shadow:0 18px 40px -18px #12131866}
+.ba::before{content:"";position:absolute;inset:6%;border:1px solid #ffffff55;border-radius:6cqw}
+.ba svg{position:absolute;width:70cqw;height:70cqw;right:-14cqw;bottom:-10cqw;color:#fff;opacity:.16}
+.ba .k1{font:500 4.6cqw/1.2 "JetBrains Mono",monospace;opacity:.85;position:relative}
+.ba .k2{font-weight:900;font-size:7cqw;line-height:1.15;position:relative}
+.ba .k3{font-size:4.4cqw;opacity:.9;position:relative}
+/* 캡션 */
+.cap{max-width:780px;margin:0 auto;text-align:center;padding:0 max(4vw,16px);min-height:186px}
+.chipc{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--hue);background:color-mix(in srgb,var(--hue) 12%,var(--sur));padding:4px 12px;border-radius:999px;transition:color .6s,background .6s}
+.cap h2{font-weight:900;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;line-height:1.2;margin:10px 0 0}
+.cap .cd2{font:500 14px/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.cap .dsc{margin:12px auto 0;max-width:34em;font-size:17px;line-height:1.65;text-wrap:balance}
+.ub{display:inline-flex;align-items:baseline;gap:10px;margin-top:14px;padding:10px 16px;border-radius:14px;background:color-mix(in srgb,var(--hue) 9%,var(--sur));border:1px solid color-mix(in srgb,var(--hue) 20%,var(--sur));text-align:left;max-width:min(36em,100%);transition:background .6s,border-color .6s}
+.ub b{flex:none;font-size:12.5px;font-weight:700;color:var(--hue);transition:color .6s}
+.ub span{font-size:15px;color:var(--ink2);line-height:1.55}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--sur);cursor:pointer;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btn.rd{width:44px;justify-content:center;padding:0}
+/* 미니맵 */
+.nav{max-width:980px;margin:26px auto 0;padding:0 max(4vw,16px)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.pill{display:flex;align-items:center;gap:2px;width:max-content;margin:12px auto 0;padding:4px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 6px 18px -12px #12131840}
+.pill button{width:40px;height:40px;border:0;border-radius:50%;background:transparent;cursor:pointer;font-size:17px;display:grid;place-items:center}
+.pill button:hover{background:#f0f1f4}
+.cnt{font:500 13px/1 "JetBrains Mono",monospace;color:var(--mut);white-space:nowrap;padding:0 10px}
+.cnt b{color:var(--ink);font-weight:500}
+.map{position:relative;height:36px;display:flex;align-items:flex-end;gap:1px;cursor:pointer;touch-action:none}
+.map i{flex:1;height:38%;border-radius:2px;background:var(--k);opacity:.38;transition:height .2s,opacity .2s}
+.map i.on{height:100%;opacity:1}
+.map:hover i{opacity:.55}.map:hover i.on{opacity:1}
+.hm{display:none}
+.hint{font-size:12.5px;color:var(--mut);text-align:center;margin:10px 0 0}
+/* 툴바 */
+.bar{position:sticky;top:10px;z-index:30;margin:34px auto 0;padding:0 max(4vw,16px);max-width:1080px}
+.tb{display:flex;align-items:center;gap:6px;padding:6px;background:color-mix(in srgb,var(--sur) 90%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 36px -20px #12131855}
+.sx{flex:1 1 260px;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:14px;background:var(--soft);color:var(--mut)}
+.sx svg{width:18px;height:18px;flex:none}
+.sx input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none;height:100%}
+.sx input::placeholder{color:#9a9daa}
+.sx kbd{font:500 12px/1 "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--sur);border-radius:6px;padding:3px 6px;color:var(--mut)}
+.sep{width:1px;height:26px;background:var(--line);flex:none}
+.tools{display:flex;align-items:center;gap:4px;flex:none}
+.seg{display:flex;gap:2px;flex:none}
+.tbb{height:44px;padding:0 13px;border:0;border-radius:12px;background:transparent;cursor:pointer;font-size:14.5px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tbb:hover{background:var(--soft)}
+.tbb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tbb[aria-pressed=true] .star{color:#9fb3ff}
+.dd{position:relative;flex:none}
+.pop{position:absolute;right:0;top:calc(100% + 10px);width:min(420px,92vw);background:var(--sur);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px #12131866;padding:8px;display:none;grid-template-columns:1fr 1fr;gap:2px;z-index:40}
+.pop.on{display:grid;animation:pp .18s ease-out}
+.pop button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;font-size:14.5px}
+.pop button:hover,.pop button:focus-visible{background:var(--soft)}
+.pop button[aria-checked=true]{background:color-mix(in srgb,var(--acc) 12%,var(--sur));font-weight:700}
+.pop em{margin-left:auto;font:500 12px "JetBrains Mono",monospace;color:var(--mut);font-style:normal}
+@keyframes pp{from{opacity:0;transform:translateY(-6px)}}
+.rc{flex:none;font:500 12.5px/1 "Noto Sans KR",sans-serif;color:var(--mut);padding:0 8px 0 6px;white-space:nowrap;display:inline-flex;align-items:baseline;gap:2px}
+.rc b{font:800 15px/1 Archivo,sans-serif;font-stretch:112%;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.rs{flex:none;white-space:nowrap;height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--soft);cursor:pointer;font-size:13px;color:var(--ink2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+/* 목록 */
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.w12{max-width:1240px;margin:0 auto}
+h3.sec{font-weight:900;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.it{all:unset;cursor:pointer;display:grid;grid-template-columns:40px 1fr;gap:0 12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--sur);transition:transform .18s,box-shadow .18s;content-visibility:auto;contain-intrinsic-size:auto 66px}
+.it:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px #12131855}
+.it:focus-visible{outline:2px solid var(--acc)}
+.it .ic{grid-row:span 2;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--sur));color:var(--k)}
+.it .ic svg{width:22px;height:22px}
+.it b{font-weight:700;font-size:15px;line-height:1.3}
+.it s{text-decoration:none;font:500 12px/1.4 "JetBrains Mono",monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.star{color:var(--acc)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how div{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--sur)}
+.how h4{margin:0 0 8px;font-size:17px}
+.how ol{margin:0;padding-left:20px;color:var(--ink2);font-size:15px}
+code{font:500 13px/1.5 "JetBrains Mono",monospace;background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.warn{color:var(--mut);font-size:14px;margin:14px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+/* 상세 서랍 */
+.dw{position:fixed;inset:0;z-index:60;display:none}
+.dw.on{display:block}
+.dw .bk{position:absolute;inset:0;background:#12131840;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fd .3s}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:min(480px,100%);background:var(--sur);overflow:auto;padding:22px 24px 28px;box-shadow:-20px 0 60px -20px #12131866;animation:sl .38s cubic-bezier(.2,.8,.2,1)}
+.sheet .big{width:min(250px,62%);margin:6px auto 0}
+.sheet .big .c{position:relative;left:0;top:0;width:100%;height:auto;aspect-ratio:1/1.38}
+.sheet h3{font-weight:900;font-size:26px;letter-spacing:-.03em;margin:18px 0 0;line-height:1.2}
+.tabs{display:flex;gap:2px;background:var(--soft);border-radius:12px;padding:3px;margin-top:6px}
+.tabs button{flex:1;height:38px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink2)}
+.tabs button[aria-selected=true]{background:var(--sur);color:var(--ink);font-weight:700;box-shadow:0 2px 6px -2px #12131833}
+.pb{margin-top:8px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.pb.mono{font:500 13px/1.6 "JetBrains Mono",monospace}
+.pn{font-size:13px;color:var(--mut);margin:8px 0 0}
+.sheet dl{margin:8px 0 0}.sheet dt{font-size:13px;color:var(--mut);margin-top:14px;font-weight:700}.sheet dd{margin:3px 0 0}
+.cmd{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.x{position:sticky;top:0;float:right;z-index:2}
+@keyframes sl{from{transform:translateX(60px);opacity:0}}
+@keyframes fd{from{opacity:0}}
+::view-transition-old(hero),::view-transition-new(hero){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
+@media(max-width:760px){.tb{flex-wrap:wrap}.sx{flex-basis:100%}.tb .sep:first-of-type{display:none}.tools{overflow-x:auto;flex:1;scrollbar-width:none}.rc{margin-left:auto}}
+@media(max-width:600px){.pop{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto}:root{--cw:min(40vw,170px)}.sheet{top:auto;max-height:88vh;border-radius:22px 22px 0 0;animation-name:up}.mark{font-size:11px}}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+
+/* ===== 한 화면 레이아웃 ===== */
+html,body{height:100%}
+body{overflow:hidden}
+:root{--cw:clamp(140px,min(19vw,calc((100dvh - 230px)/2.35)),290px)}
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 20px 6px}
+.logo{white-space:nowrap}.logo b{font:800 12.5px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--sur);background:var(--acc);padding:4px 8px 3px;border-radius:999px;transition:background .35s}
+.bar{position:relative;top:auto;margin:0 auto;padding:0;max-width:760px;width:100%}
+.tb{box-shadow:0 10px 30px -22px #12131866;padding:4px;border-radius:16px}
+.sx{height:40px}.tbb{height:40px}
+.hb{display:flex;align-items:center;gap:6px}
+.hbtn{height:40px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--sur);color:var(--ink);text-decoration:none;cursor:pointer;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.hbtn svg{width:16px;height:16px}
+.hbtn:hover{background:var(--soft)}
+.blog{margin-left:4px}
+.mn{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:12px;min-height:0;padding:0 20px}
+.stage{height:100%;min-height:0;overflow:visible;z-index:1}
+.mn{position:relative}.cap{position:relative;z-index:3}
+.hd{position:relative;z-index:5}.bt{position:relative;z-index:4}
+.ring{top:43%}
+.floor{top:64%}
+.cap{align-self:center;max-width:none;margin:0;text-align:left;padding:22px;min-height:0;max-height:100%;overflow:auto;background:color-mix(in srgb,var(--sur) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px -36px #12131866}
+.cap h2{margin-top:10px}
+.cap .dsc{margin:10px 0 0;font-size:16px;text-wrap:pretty}
+.cap .ub{display:flex;flex-direction:column;gap:2px;margin-top:12px;max-width:none}
+.cap .acts{justify-content:flex-start;margin-top:14px}
+.cap .tabs{margin-top:14px}
+.cap .pb{max-height:132px;overflow:auto;font-size:13.5px}
+.cap .pn{display:none}
+.cap .mob{display:none}
+.cap .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bt{padding:8px 20px 12px;display:block;border-top:0}
+.nav{margin:0}
+.mrow{max-width:980px;margin:0 auto}
+.hint{margin:6px 0 0}
+/* 오버레이 */
+.ov{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:16px}
+.ov.on{display:grid}
+.ovb{position:absolute;inset:0;background:#0c0e1450;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fd .25s}
+.ovs{position:relative;width:min(1100px,100%);max-height:88dvh;overflow:auto;background:var(--bg);border-radius:24px;padding:22px 24px 26px;box-shadow:0 40px 90px -40px #121318aa;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.ovs.narrow{width:min(920px,100%)}
+.ovh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-22px;background:var(--bg);padding:4px 0 10px;margin-top:-4px;z-index:2}
+.ovs .warn{font-size:13.5px}
+@media(max-width:1520px){.blog .mb{display:none}}
+@media(max-width:1440px){.hbtn{padding:0 11px}}
+@media(max-width:1360px){.hd{grid-template-columns:auto 1fr}.hb{justify-self:end}.bar{grid-column:1/-1;grid-row:2;max-width:none}}
+@media(max-width:860px){
+ :root{--cw:clamp(120px,min(44vw,calc((100dvh - 420px)/2.15)),200px)}
+ .hd{padding:10px 14px 4px;gap:8px}.blog{display:none}.hbtn{padding:0;width:40px;justify-content:center}.hbtn .lb{display:none}.logo .ai{display:none}.logo .nm{font-size:15.5px}.hbtn svg{width:18px;height:18px}.logo .st{display:none}.hb{gap:4px}
+ .mn{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:0 12px;gap:6px}
+ .cap{padding:14px 16px;text-align:center;max-height:38dvh;border-radius:20px}
+ .cap .chipc{font-size:12px}.cap h2{font-size:22px;margin-top:6px}
+ .cap .dsc{font-size:15px;margin-top:6px;text-wrap:balance}
+ .cap .ub,.cap .dsk{display:none}.cap .mob{display:inline-flex}
+ .cap .acts{justify-content:center;margin-top:10px}
+ .bt{padding:6px 14px 10px}.hint{font-size:11.5px}
+ .how{grid-template-columns:1fr}
+}
+@media(max-width:860px){.hd2{display:none}.hm{display:inline}.sx kbd{display:none}}
+@media(min-width:861px){.hm{display:none}}
+
+
+/* ===== 링 전체 폭 + 팝업 소개 ===== */
+.app .mn{grid-template-columns:1fr}
+:root{--cw:clamp(150px,min(20vw,calc((100dvh - 250px)/2.3)),300px)}
+.app .cap{all:unset;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-height:44px;margin:0 auto 8px;max-width:980px;text-align:center}
+.app .cap .chipc{flex:none}
+.app .cap .nm2{font-weight:900;font-size:clamp(18px,2vw,22px);letter-spacing:-.03em}
+.app .cap .cd3{font:500 13px "JetBrains Mono",monospace;color:var(--mut)}
+.app .cap .btn{min-height:38px;padding:0 14px;font-size:14px}
+.app .cap kbd{font:500 11.5px/1 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:3px 6px;margin-left:4px;color:var(--mut);background:var(--soft)}
+.dw .sheet{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(1000px,94vw);max-height:90dvh;border-radius:28px;padding:30px;display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:34px;align-items:start;box-shadow:0 40px 100px -30px #121318aa;animation:pop2 .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop2{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
+.sheet .lc{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sheet .big{width:100%;margin:0;filter:drop-shadow(0 30px 40px #12131833)}
+.mnav{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--sur)}
+.mnav button{width:38px;height:38px;border:0;border-radius:50%;background:transparent;cursor:pointer;font-size:18px;color:var(--ink)}
+.mnav button:hover{background:var(--soft)}
+.mnav span{font:500 13px "JetBrains Mono",monospace;color:var(--mut);min-width:80px;text-align:center}
+.sheet .rc2{min-width:0}
+.sheet .rc2 h3{margin:10px 0 0;font-size:clamp(26px,2.8vw,34px)}
+.sheet .rc2 .cd2{font:500 14px "JetBrains Mono",monospace;color:var(--mut);margin-top:4px}
+.sheet .rc2 .dsc{font-size:16.5px;line-height:1.65;margin:12px 0 0}
+.sheet .rc2 .ub{display:flex;flex-direction:column;gap:2px;margin-top:14px;max-width:none}
+.sheet .rc2 .mt2{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13.5px;color:var(--mut)}
+.sheet .rc2 .mt2 b{color:var(--ink2);font-weight:700}
+.sheet .rc2 .sub2{font-size:13px;font-weight:700;color:var(--mut);margin:20px 0 0}
+.sheet .x{position:absolute;right:16px;top:16px;float:none;z-index:3}
+.sheet .flip{animation:pf .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pf{from{opacity:0;transform:translateX(var(--fx,12px))}}
+@media(max-width:760px){.dw .sheet{grid-template-columns:1fr;top:auto;bottom:0;left:0;transform:none;width:100%;max-height:92dvh;border-radius:24px 24px 0 0;padding:22px 18px 26px;gap:18px;animation-name:up}.sheet .lc{position:static}.sheet .big{width:min(220px,58%)}.app .cap .cd3{display:none}}
+
+/* ===== 두 팝업 (카드 + 설명) ===== */
+:root{--ph:min(600px,calc(100dvh - 80px));--pg:clamp(40px,5vw,84px)}
+.dw .sheet{all:unset;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:var(--pg);width:max-content;max-width:96vw;animation:none}
+.lp{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;animation:inL .5s cubic-bezier(.2,.8,.2,1) both}
+.rp{position:relative;box-sizing:border-box;width:min(540px,calc(96vw - var(--ph)/1.38*.8 - var(--pg)));height:var(--ph);background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:26px 26px 22px;display:flex;flex-direction:column;box-shadow:0 40px 90px -36px #121318aa;animation:inR .5s cubic-bezier(.2,.8,.2,1) .04s both}
+@keyframes inL{from{opacity:0;transform:translateX(-24px) scale(.97)}}
+@keyframes inR{from{opacity:0;transform:translateX(24px) scale(.97)}}
+.tilt{width:calc((var(--ph) - 66px)/1.38*.8);perspective:1000px}
+.tilt .tw{position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform;animation:fl 6s ease-in-out infinite}
+.tilt.act .tw{transition:transform .08s linear;animation:none}
+@keyframes fl{50%{transform:translateY(-6px) rotateX(2deg) rotateY(-2deg)}}
+.tilt .c{position:relative;left:0;top:0;width:100%;height:auto;aspect-ratio:1/1.38}
+.tilt .fa{box-shadow:0 1px 0 #fff inset,0 0 0 1px #12131812,0 40px 70px -24px #121318aa}
+.gl{position:absolute;inset:0;border-radius:calc(var(--cw)*.085);pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),#ffffff8c,transparent 46%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s;transform:translateZ(1px)}
+.tilt.act .gl{opacity:1}
+.lp .mnav{box-shadow:0 10px 26px -14px #12131866}
+.rp .x{position:absolute;right:14px;top:14px;float:none}
+.rp .chipc{align-self:flex-start;max-width:calc(100% - 56px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp h3{flex:none;margin:12px 0 0;font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:1.2;height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp .cd2{flex:none;font:500 13.5px/1.4 "JetBrains Mono",monospace;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp .dsc{flex:none;margin:14px 0 0;font-size:16px;line-height:1.6;height:calc(1.6em * 2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+.rp .ub{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:12px;max-width:none;height:66px;box-sizing:border-box;padding:10px 14px}
+.rp .ub span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rp .mt2{flex:none;display:flex;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;height:20px}
+.rp .mt2 span{overflow:hidden;text-overflow:ellipsis}
+.rp .mt2 b{color:var(--ink2);font-weight:700}
+.rp .sub2{flex:none;font-size:13px;font-weight:700;color:var(--mut);margin:16px 0 0}
+.rp .box{flex:1;min-height:0;display:flex;flex-direction:column}
+.rp .tabs{flex:none;margin-top:8px}
+.rp .pb{flex:1;min-height:60px;max-height:none;overflow:auto;margin-top:8px;font-size:13.5px}
+.rp .pn{flex:none;display:block;height:calc(1.5em * 2);font-size:12.5px;line-height:1.5;margin:8px 0 0;overflow:hidden}
+.rp .row{flex:none;display:flex;margin-top:12px}
+.rp .row .btn{flex:1;justify-content:center}
+.sheet.stay .lp,.sheet.stay .rp{animation:none}
+.rp .flip{animation:pf .32s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:860px){
+ :root{--ph:min(560px,calc(100dvh - 300px))}
+ .dw .sheet{flex-direction:column;gap:12px;top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;padding:0 12px 12px}
+ .tilt{width:min(36vw,150px)}
+ .lp{flex-direction:row;gap:12px}
+ .lp .mnav{flex-direction:column}
+ .rp{width:100%;height:calc(100dvh - 290px);padding:20px 18px 16px}
+ .rp h3{font-size:24px;height:30px}.rp .pn{display:none}
+}
+@media(max-width:860px) and (max-height:760px){.rp .ub,.rp .mt2{display:none}}
+/* ===== 카드 장면(미니 예시) ===== */
+.em{height:46%}
+.em>svg.gi{display:none}
+.sc{position:absolute;left:6cqw;right:6cqw;top:12.5cqw;bottom:4cqw;display:flex;align-items:center;justify-content:center;z-index:1;font-family:"Noto Sans KR",sans-serif;color:#2b2d35}
+.sc *{box-sizing:border-box}
+.c.far .sc *{animation-play-state:paused!important}
+.w{background:#fff;border-radius:2.6cqw;box-shadow:0 1.6cqw 4cqw -1.6cqw #1213183d,0 0 0 .3cqw #12131810;overflow:hidden;position:relative}
+.ln{height:1.9cqw;border-radius:1cqw;background:#e4e6eb;margin:1.5cqw 0}
+.ln.k{background:var(--k)}.ln.s{width:55%}.ln.m{width:78%}.ln.l{width:92%}
+.tx{font-size:3.6cqw;font-weight:700;line-height:1.2;white-space:nowrap}
+.pill{display:inline-block;font-size:3.3cqw;font-weight:700;padding:.9cqw 2.6cqw;border-radius:9cqw;background:var(--k);color:#fff;white-space:nowrap}
+.dk{background:#1d1f27;color:#e7e9f0}
+@keyframes blink{50%{opacity:0}}
+@keyframes up{from{transform:scaleY(.15)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes popin{0%,10%{opacity:0;transform:scale(.6)}25%,100%{opacity:1;transform:none}}
+@keyframes typeW{0%{width:0}60%,100%{width:var(--tw)}}
+/* doc */
+.s-doc .w{width:58cqw;height:38cqw;padding:3cqw 4cqw}
+.s-doc .h{height:3.2cqw;width:45%;border-radius:1cqw;background:var(--k);margin-bottom:2.4cqw}
+.s-doc .cur{display:inline-block;width:.5cqw;height:2.6cqw;background:var(--k);vertical-align:middle;animation:blink 1s steps(1) infinite;margin-left:1cqw}
+.s-doc .tl{display:flex;align-items:center}.s-doc .tl .ln{margin:0;width:var(--tw);animation:typeW 3.6s ease-in-out infinite}
+/* slides */
+.s-slides .w{width:66cqw;height:38cqw}
+.s-slides .tr{display:flex;width:200%;height:100%;animation:sld 5s ease-in-out infinite}
+.s-slides .sl{width:50%;padding:4cqw;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw}
+.s-slides .sl b{font-size:5cqw;font-weight:900;color:#1d1f27}
+.s-slides .bars{display:flex;align-items:flex-end;gap:2cqw;height:12cqw}.s-slides .bars i{width:5cqw;background:var(--k);border-radius:1cqw 1cqw 0 0;opacity:.85}
+@keyframes sld{0%,40%{transform:none}50%,90%{transform:translateX(-50%)}100%{transform:none}}
+.s-slides .dots{position:absolute;bottom:2cqw;left:50%;transform:translateX(-50%);display:flex;gap:1cqw}.s-slides .dots i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#d5d8df}.s-slides .dots i:first-child{background:var(--k)}
+/* sheet */
+.s-sheet .w{width:64cqw;padding:2cqw}
+.s-sheet .g{display:grid;grid-template-columns:repeat(5,1fr);gap:.6cqw}
+.s-sheet .g i{height:5.2cqw;border-radius:.8cqw;background:#eef0f3;font-style:normal;font-size:2.8cqw;display:grid;place-items:center;color:#7a7e8a}
+.s-sheet .g i.h{background:color-mix(in srgb,var(--k) 22%,#fff);color:#2b2d35;font-weight:700}
+.s-sheet .g i.on{outline:.6cqw solid var(--k);background:#fff;color:var(--k);font-weight:900;animation:pulse 1.6s ease-in-out infinite}
+/* pdf */
+.s-pdf .pg{position:absolute;width:30cqw;height:38cqw;background:#fff;border-radius:2cqw;box-shadow:0 1.6cqw 4cqw -1.6cqw #1213184d;padding:3cqw}
+.s-pdf .pg.a{animation:pA 3.2s ease-in-out infinite}.s-pdf .pg.b{animation:pB 3.2s ease-in-out infinite}
+.s-pdf .pg .t{font-size:3.6cqw;font-weight:900;color:var(--k);margin-bottom:1cqw}
+@keyframes pA{0%,20%{transform:translateX(-14cqw) rotate(-6deg)}50%,80%{transform:translateX(-2cqw)}100%{transform:translateX(-14cqw) rotate(-6deg)}}
+@keyframes pB{0%,20%{transform:translateX(14cqw) rotate(6deg)}50%,80%{transform:translateX(2cqw)}100%{transform:translateX(14cqw) rotate(6deg)}}
+/* chat */
+.s-chat{flex-direction:column;align-items:stretch;justify-content:center;gap:1.6cqw;padding:0 3cqw}
+.bub{max-width:70%;font-size:3.5cqw;font-weight:500;padding:1.6cqw 3cqw;border-radius:3cqw;background:#fff;box-shadow:0 1cqw 3cqw -1cqw #12131833;white-space:nowrap;animation:popin 6s ease-out infinite both}
+.bub.me{align-self:flex-end;background:var(--k);color:#fff;border-bottom-right-radius:.8cqw}
+.bub.ai{align-self:flex-start;border-bottom-left-radius:.8cqw}
+.bub:nth-child(2){animation-delay:.6s}.bub:nth-child(3){animation-delay:1.2s}
+.dots3{display:inline-flex;gap:.8cqw}.dots3 i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#9aa0ad;animation:blink 1.2s infinite}.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}
+/* code */
+.s-code .w{width:66cqw;height:38cqw;padding:3cqw 3.5cqw}
+.s-code .cl{display:flex;gap:1.6cqw;margin:1.4cqw 0;align-items:center}
+.s-code .cl i{height:1.8cqw;border-radius:1cqw;display:block}
+.s-code .n{width:2cqw;background:#3a3d48}.s-code .a{background:#c792ea}.s-code .b{background:#82aaff}.s-code .c{background:#c3e88d}.s-code .d{background:var(--k)}.s-code .e{background:#5c6070}
+.s-code .cur{width:.6cqw!important;height:2.8cqw!important;background:#fff!important;animation:blink 1s steps(1) infinite}
+.s-code .ind{margin-left:4cqw}
+/* test */
+.s-test .w{width:60cqw;padding:2.6cqw 3.4cqw}
+.s-test .r{display:flex;align-items:center;gap:2cqw;margin:1.6cqw 0}
+.s-test .ck{width:4.2cqw;height:4.2cqw;border-radius:1.2cqw;background:#eef0f3;display:grid;place-items:center;flex:none;position:relative}
+.s-test .ck::after{content:"✓";font-size:3.2cqw;font-weight:900;color:#fff;opacity:0}
+.s-test .ck{animation:ckb 4.5s infinite}.s-test .ck::after{animation:ckt 4.5s infinite}
+.s-test .r:nth-child(2) .ck,.s-test .r:nth-child(2) .ck::after{animation-delay:.5s}.s-test .r:nth-child(3) .ck,.s-test .r:nth-child(3) .ck::after{animation-delay:1s}
+@keyframes ckb{0%,15%{background:#eef0f3}25%,90%{background:#22a861}}
+@keyframes ckt{0%,15%{opacity:0}25%,90%{opacity:1}}
+.s-test .ln{flex:1;margin:0}
+.s-test .ok{position:absolute;right:2cqw;bottom:2cqw;background:#22a861;font-size:2.8cqw}
+/* bug */
+.s-bug .w{width:62cqw;height:36cqw;padding:3cqw 4cqw}
+.s-bug .ln.err{background:#ff6b6b;width:70%}
+.s-bug .mg{position:absolute;width:13cqw;height:13cqw;border:1.3cqw solid #2b2d35;border-radius:50%;background:#ffffff66;animation:scan 3.4s ease-in-out infinite;top:8cqw;left:10cqw}
+.s-bug .mg::after{content:"";position:absolute;width:1.4cqw;height:6cqw;background:#2b2d35;border-radius:1cqw;right:-3.6cqw;bottom:-5cqw;transform:rotate(-45deg)}
+@keyframes scan{0%,100%{transform:translate(0,0)}40%{transform:translate(30cqw,-2cqw)}60%{transform:translate(22cqw,6cqw)}}
+/* term */
+.s-term .w{width:66cqw;height:34cqw;padding:3.6cqw 4cqw;background:#1d1f27}
+.s-term .bar3{display:flex;gap:1.2cqw;margin-bottom:3cqw}.s-term .bar3 i{width:2cqw;height:2cqw;border-radius:50%;background:#ff5f57}.s-term .bar3 i:nth-child(2){background:#febc2e}.s-term .bar3 i:nth-child(3){background:#28c840}
+.s-term .cmd{font:500 3.6cqw/1.4 "JetBrains Mono",monospace;color:#e7e9f0;white-space:nowrap;overflow:hidden;width:0;animation:typeW 4s steps(22) infinite;--tw:52cqw}
+.s-term .cmd b{color:var(--k)}
+.s-term .out{font:500 3cqw/1.4 "JetBrains Mono",monospace;color:#28c840;margin-top:1.6cqw;animation:popin 4s infinite;animation-delay:2.4s}
+/* browser */
+.s-browser .w{width:68cqw;height:40cqw}
+.s-browser .top{height:5cqw;background:#eef0f3;display:flex;align-items:center;gap:1cqw;padding:0 2cqw}.s-browser .top i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#cfd3da}
+.s-browser .hero{margin:2.4cqw 3cqw;height:12cqw;border-radius:2cqw;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 50%,#fff));display:flex;align-items:center;padding:0 3cqw}
+.s-browser .hero .pill{background:#fff;color:var(--k)}
+.s-browser .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin:0 3cqw}.s-browser .cards i{height:10cqw;border-radius:1.6cqw;background:#eef0f3}
+.ptr{position:absolute;width:0;height:0;border-left:2.6cqw solid #1d1f27;border-top:1.6cqw solid transparent;border-bottom:1.6cqw solid transparent;transform:rotate(-30deg);animation:ptr 4s ease-in-out infinite;top:24cqw;left:44cqw;filter:drop-shadow(0 .4cqw .4cqw #0004)}
+@keyframes ptr{0%,100%{transform:translate(0,0) rotate(-30deg)}45%,55%{transform:translate(-26cqw,-10cqw) rotate(-30deg)}50%{transform:translate(-26cqw,-10cqw) rotate(-30deg) scale(.8)}}
+/* palette */
+.s-palette{gap:4cqw}
+.s-palette .sw{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6cqw}
+.s-palette .sw i{width:10cqw;height:10cqw;border-radius:50%;box-shadow:0 1cqw 2.4cqw -1cqw #0004;animation:pulse 3s ease-in-out infinite}
+.s-palette .sw i:nth-child(2){animation-delay:.3s}.s-palette .sw i:nth-child(3){animation-delay:.6s}.s-palette .sw i:nth-child(4){animation-delay:.9s}
+.s-palette .aa{font:900 16cqw/1 "Noto Sans KR",sans-serif;color:#1d1f27;letter-spacing:-.04em}
+.s-palette .aa small{display:block;font-size:3cqw;font-weight:500;color:#7a7e8a;letter-spacing:0;margin-top:1cqw}
+/* motion */
+.s-motion svg{width:70cqw;height:40cqw;overflow:visible}
+.s-motion .ball{animation:mv 2.6s cubic-bezier(.65,0,.35,1) infinite alternate}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(52cqw)}}
+.s-motion .ghost{opacity:.18}
+/* video */
+.s-video .w{width:66cqw;height:40cqw;background:linear-gradient(150deg,#2a2d38,#1d1f27)}
+.s-video .play{position:absolute;left:50%;top:42%;width:12cqw;height:12cqw;border-radius:50%;background:var(--k);transform:translate(-50%,-50%);display:grid;place-items:center;animation:pulse 2.4s ease-in-out infinite}
+.s-video .play::after{content:"";border-left:3.6cqw solid #fff;border-top:2.2cqw solid transparent;border-bottom:2.2cqw solid transparent;margin-left:1cqw}
+.s-video .tl{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;height:1.4cqw;border-radius:1cqw;background:#ffffff30}
+.s-video .tl i{position:absolute;left:0;top:0;bottom:0;border-radius:1cqw;background:var(--k);animation:prog 5s linear infinite}
+.s-video .tl b{position:absolute;top:50%;width:3cqw;height:3cqw;border-radius:50%;background:#fff;transform:translate(-50%,-50%);animation:progL 5s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}@keyframes progL{from{left:0}to{left:100%}}
+/* caption */
+.s-caption .w{width:66cqw;height:40cqw;background:linear-gradient(160deg,#5b6b8c,#2a2d38)}
+.s-caption .sub{position:absolute;left:50%;bottom:4cqw;transform:translateX(-50%);background:#000a;color:#fff;font-size:3.6cqw;font-weight:700;padding:1cqw 3cqw;border-radius:1.2cqw;white-space:nowrap;overflow:hidden;width:0;animation:typeW 3.6s steps(11) infinite;--tw:40cqw;text-align:left}
+.s-caption .hd{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);width:16cqw;height:16cqw;border-radius:50%;background:#ffffff40}
+/* image */
+.s-image .w{width:56cqw;height:40cqw;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 25%,#fff),#fff)}
+.s-image svg{position:absolute;inset:0;width:100%;height:100%}
+.s-image .sp{position:absolute;font-size:6cqw;color:#ffc531;animation:pulse 1.6s ease-in-out infinite}
+.s-image .sp.b{font-size:4cqw;animation-delay:.6s}
+/* audio */
+.s-audio{gap:1.6cqw}
+.s-audio i{width:3cqw;border-radius:2cqw;background:var(--k);height:var(--h);animation:wave 1.1s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes wave{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+/* chart */
+.s-chart .w{width:64cqw;height:38cqw;padding:3cqw}
+.s-chart .bars{position:absolute;left:5cqw;right:5cqw;bottom:4cqw;height:24cqw;display:flex;align-items:flex-end;gap:3cqw}
+.s-chart .bars i{flex:1;height:var(--h);border-radius:1.2cqw 1.2cqw 0 0;background:color-mix(in srgb,var(--k) 35%,#fff);transform-origin:bottom;animation:up 2.4s cubic-bezier(.2,.8,.2,1) infinite alternate}
+.s-chart .bars i:last-child{background:var(--k)}
+.s-chart .tg2{position:absolute;right:4cqw;top:3cqw}
+/* ab */
+.s-ab{gap:3cqw}
+.s-ab .w{width:28cqw;height:36cqw;padding:3cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:1.4cqw}
+.s-ab .w b{position:absolute;top:2.4cqw;left:3cqw;font-size:5cqw;font-weight:900}
+.s-ab .w i{display:block;height:2.4cqw;border-radius:1cqw;background:#e4e6eb}
+.s-ab .w.win{outline:.7cqw solid var(--k);animation:pulse 2.4s ease-in-out infinite}
+.s-ab .w.win i{background:var(--k)}
+.s-ab .crown{position:absolute;top:2cqw;right:2.4cqw;font-size:5cqw}
+/* social */
+.s-social .w{width:48cqw;height:40cqw;padding:2.6cqw}
+.s-social .hd{display:flex;align-items:center;gap:1.6cqw}.s-social .av{width:5cqw;height:5cqw;border-radius:50%;background:var(--k)}
+.s-social .im{height:17cqw;border-radius:1.6cqw;margin:2cqw 0;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 30%,#fff),color-mix(in srgb,var(--k) 8%,#fff))}
+.s-social .rx{display:flex;align-items:center;gap:1.2cqw;font-size:3.4cqw;font-weight:700}
+.s-social .ht{color:#ff4d6d;font-size:4.4cqw;animation:pulse 1.2s ease-in-out infinite}
+/* email */
+.s-email svg{width:44cqw;height:36cqw;overflow:visible}
+.s-email .paper{animation:mail 3s ease-in-out infinite}
+@keyframes mail{0%,100%{transform:translateY(8px)}50%{transform:translateY(-6px)}}
+/* calendar */
+.s-calendar .w{width:58cqw;padding:2.4cqw}
+.s-calendar .hd{height:4.6cqw;border-radius:1.4cqw;background:var(--k);margin-bottom:1.6cqw}
+.s-calendar .g{display:grid;grid-template-columns:repeat(7,1fr);gap:.8cqw}
+.s-calendar .g i{height:5cqw;border-radius:1cqw;background:#eef0f3}
+.s-calendar .g i.on{background:var(--k);animation:pulse 1.8s ease-in-out infinite}
+.s-calendar .ev{position:absolute;right:3cqw;bottom:3cqw;font-size:2.8cqw}
+/* meeting */
+.s-meeting .w{width:62cqw;padding:2.6cqw 3cqw}
+.s-meeting .r{display:flex;gap:2cqw;align-items:center;margin:1.4cqw 0}
+.s-meeting .av{width:5cqw;height:5cqw;border-radius:50%;background:#c9cdd6;flex:none}.s-meeting .av.k{background:var(--k)}
+.s-meeting .r .ln{flex:1;margin:0}
+.s-meeting .sum{margin-top:2cqw;animation:popin 4s infinite;animation-delay:1s}
+/* kanban */
+.s-kanban{gap:2cqw}
+.s-kanban .col{width:20cqw;height:38cqw;border-radius:2cqw;background:#ffffffaa;padding:1.6cqw;display:flex;flex-direction:column;gap:1.4cqw;position:relative}
+.s-kanban .col b{font-size:2.8cqw;color:#7a7e8a}
+.s-kanban .cd2{height:6cqw;border-radius:1.4cqw;background:#fff;box-shadow:0 .8cqw 2cqw -1cqw #0003}
+.s-kanban .mv{position:absolute;left:1.6cqw;width:16.8cqw;top:10cqw;background:var(--k);animation:kb 4.4s ease-in-out infinite;z-index:2}
+@keyframes kb{0%,15%{transform:translateX(0)}40%,55%{transform:translateX(22cqw)}80%,100%{transform:translateX(44cqw)}}
+/* steps */
+.s-steps{flex-direction:column;gap:3cqw}
+.s-steps .rw{display:flex;align-items:center}
+.s-steps .st{width:9cqw;height:9cqw;border-radius:50%;background:#fff;box-shadow:0 1cqw 3cqw -1cqw #0003;display:grid;place-items:center;font-size:4cqw;font-weight:900;color:#9aa0ad;animation:stp 4.5s infinite;animation-delay:var(--d)}
+.s-steps .bar{width:13cqw;height:1.2cqw;background:#e4e6eb;position:relative;overflow:hidden}.s-steps .bar i{position:absolute;inset:0;background:var(--k);transform-origin:left;animation:fillx 4.5s infinite;animation-delay:var(--d)}
+@keyframes stp{0%,10%{background:#fff;color:#9aa0ad}20%,90%{background:var(--k);color:#fff}}
+@keyframes fillx{0%,15%{transform:scaleX(0)}30%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+/* git */
+.s-git svg{width:70cqw;height:36cqw;overflow:visible}
+.s-git .dot{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+/* agents */
+.s-agents{position:absolute}
+.s-agents svg{width:70cqw;height:40cqw;overflow:visible}
+.s-agents .lk{stroke-dasharray:3 3;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.s-agents .nd{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+/* search */
+.s-search .w{width:60cqw;padding:2.6cqw 3cqw}
+.s-search .r{display:flex;align-items:center;gap:2cqw;margin:1.2cqw 0;border-radius:1.4cqw;padding:.6cqw 1cqw}
+.s-search .r i{width:4cqw;height:4cqw;border-radius:1cqw;background:#e4e6eb;flex:none}
+.s-search .r .ln{flex:1;margin:0}
+.s-search .r.hit{background:color-mix(in srgb,var(--k) 14%,#fff);animation:hit 3s infinite}
+.s-search .r.hit i{background:var(--k)}
+@keyframes hit{0%,30%{background:transparent}45%,100%{background:color-mix(in srgb,var(--k) 16%,#fff)}}
+.s-search .mg{position:absolute;right:4cqw;top:2cqw;width:9cqw;height:9cqw;border:1cqw solid #2b2d35;border-radius:50%;animation:scan2 3s ease-in-out infinite}
+.s-search .mg::after{content:"";position:absolute;width:1cqw;height:4cqw;background:#2b2d35;border-radius:1cqw;right:-2.4cqw;bottom:-3.4cqw;transform:rotate(-45deg)}
+@keyframes scan2{0%,100%{transform:translate(0,0)}40%{transform:translate(-10cqw,10cqw)}}
+/* db */
+.s-db svg{width:30cqw;height:40cqw;overflow:visible}
+.s-db .rows{margin-left:4cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.s-db .rows i{display:block;width:24cqw;height:3.6cqw;border-radius:1cqw;background:#fff;box-shadow:0 .8cqw 2cqw -1cqw #0003;animation:popin 3.6s infinite;animation-delay:var(--d)}
+/* deploy */
+.s-deploy svg{width:54cqw;height:40cqw;overflow:visible}
+.s-deploy .ar{animation:rise 2s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%,70%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+.s-deploy .pill{position:absolute;bottom:1cqw;background:#22a861;animation:popin 4s infinite;animation-delay:1.4s}
+/* figma */
+.s-figma .w{width:68cqw;height:40cqw;background:#f4f5f7}
+.s-figma .fr{position:absolute;background:#fff;border-radius:1.4cqw;box-shadow:0 0 0 .3cqw #d5d8df}
+.s-figma .fr.sel{box-shadow:0 0 0 .5cqw var(--k)}
+.s-figma .cur{position:absolute;top:24cqw;left:40cqw;animation:fcur 4.2s ease-in-out infinite}
+.s-figma .cur::before{content:"";display:block;border-left:2.6cqw solid var(--k);border-top:1.6cqw solid transparent;border-bottom:1.6cqw solid transparent;transform:rotate(-30deg)}
+.s-figma .cur span{position:absolute;left:2.6cqw;top:2.6cqw;font-size:2.6cqw;font-weight:700;background:var(--k);color:#fff;padding:.4cqw 1.4cqw;border-radius:1cqw;white-space:nowrap}
+@keyframes fcur{0%,100%{transform:translate(0,0)}50%{transform:translate(-22cqw,-12cqw)}}
+/* notebook */
+.s-notebook .w{width:66cqw;padding:2.4cqw 3cqw}
+.s-notebook .cell{display:flex;gap:2cqw;align-items:center;margin:1.2cqw 0}
+.s-notebook .cell b{font:500 2.8cqw "JetBrains Mono",monospace;color:#7a7e8a;width:10cqw;flex:none}
+.s-notebook .cell .ln{flex:1;margin:0}
+.s-notebook .out{display:flex;align-items:flex-end;gap:1.4cqw;height:12cqw;margin-left:12cqw}
+.s-notebook .out i{width:4cqw;background:var(--k);border-radius:1cqw 1cqw 0 0;height:var(--h);transform-origin:bottom;animation:up 2.4s ease infinite alternate}
+/* neural */
+.s-neural svg{width:66cqw;height:40cqw;overflow:visible}
+.s-neural .n{animation:pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center;animation-delay:var(--d)}
+.s-neural .e{stroke-dasharray:4 4;animation:dash 1s linear infinite}
+/* skill */
+.s-skill .w{width:46cqw;height:40cqw;padding:3cqw}
+.s-skill .fn{font:700 3.6cqw "JetBrains Mono",monospace;color:var(--k);margin-bottom:1.6cqw}
+.s-skill .yaml{background:#f4f5f7;border-radius:1.4cqw;padding:1.4cqw 2cqw;margin-bottom:1.6cqw}
+.s-skill .badge{position:absolute;right:-1cqw;top:-1cqw;width:11cqw;height:11cqw;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:5cqw;animation:pulse 2s ease-in-out infinite;box-shadow:0 1cqw 3cqw -1cqw #0005}
+.s-skill{position:absolute}
+/* handoff */
+.s-handoff{gap:3cqw}
+.s-handoff .w{width:24cqw;height:32cqw;padding:2.4cqw}
+.s-handoff .ar{font-size:7cqw;color:var(--k);animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateX(2cqw)}}
+.s-handoff .w.b{animation:popin 3.2s infinite;animation-delay:.8s}
+/* compress */
+.s-compress .w{width:62cqw;padding:2.6cqw 3cqw}
+.s-compress .ln{animation:shr 3.6s ease-in-out infinite;transform-origin:left}
+.s-compress .ln:nth-child(2){animation-delay:.2s}.s-compress .ln:nth-child(3){animation-delay:.4s}.s-compress .ln:nth-child(4){animation-delay:.6s}
+@keyframes shr{0%,20%{transform:scaleX(1)}50%,85%{transform:scaleX(.28)}100%{transform:scaleX(1)}}
+.s-compress .pill{position:absolute;right:3cqw;bottom:2.6cqw}
+/* shield */
+.s-shield svg{width:30cqw;height:38cqw;overflow:visible;animation:pulse 2.6s ease-in-out infinite}
+.s-shield .rg{position:absolute;width:40cqw;height:40cqw;border-radius:50%;border:.6cqw solid var(--k);opacity:0;animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.5);opacity:.6}100%{transform:scale(1.2);opacity:0}}
+/* plug */
+.s-plug svg{width:70cqw;height:30cqw;overflow:visible}
+.s-plug .L{animation:plL 2.4s ease-in-out infinite}.s-plug .R{animation:plR 2.4s ease-in-out infinite}
+@keyframes plL{0%,100%{transform:translateX(-12px)}45%,60%{transform:translateX(0)}}
+@keyframes plR{0%,100%{transform:translateX(12px)}45%,60%{transform:translateX(0)}}
+.s-plug .spk{animation:popin 2.4s infinite;animation-delay:.9s;transform-box:fill-box;transform-origin:center}
+/* paper */
+.s-paper .w{width:48cqw;height:40cqw;padding:3cqw}
+.s-paper .t{height:3.2cqw;width:80%;background:#2b2d35;border-radius:1cqw;margin-bottom:2cqw}
+.s-paper .hl{background:linear-gradient(transparent 0,color-mix(in srgb,var(--k) 40%,#fff) 0);transform-origin:left;animation:fillx 4s infinite}
+.s-paper .ref{position:absolute;right:3cqw;bottom:3cqw;display:flex;gap:1cqw}.s-paper .ref i{font:700 2.8cqw "JetBrains Mono";font-style:normal;color:var(--k);background:color-mix(in srgb,var(--k) 14%,#fff);padding:.4cqw 1.2cqw;border-radius:1cqw}
+/* price */
+.s-price{gap:2cqw;align-items:flex-end}
+.s-price .w{width:20cqw;height:30cqw;padding:2.4cqw 2cqw;text-align:center}
+.s-price .w b{font-size:4.4cqw;font-weight:900;display:block;margin:1cqw 0 2cqw}
+.s-price .w.mid{height:37cqw;outline:.7cqw solid var(--k);animation:pulse 2.6s ease-in-out infinite}
+.s-price .w.mid b{color:var(--k)}
+/* map */
+.s-map .w{width:66cqw;height:40cqw;background:#eef3ea}
+.s-map svg{position:absolute;inset:0;width:100%;height:100%}
+.s-map .route{stroke-dasharray:6 5;animation:dash 1s linear infinite}
+.s-map .pin{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+/* phone */
+.s-phone .ph{width:24cqw;height:40cqw;border-radius:4cqw;background:#1d1f27;padding:1.4cqw;position:relative}
+.s-phone .scr{width:100%;height:100%;border-radius:3cqw;background:#fff;padding:2cqw 1.6cqw;overflow:hidden}
+.s-phone .scr .hb{height:7cqw;border-radius:1.6cqw;background:var(--k);margin-bottom:1.6cqw}
+.s-phone .scr .row{height:4cqw;border-radius:1cqw;background:#eef0f3;margin:1cqw 0}
+.s-phone .tap{position:absolute;left:50%;top:55%;width:8cqw;height:8cqw;border-radius:50%;border:.6cqw solid var(--k);transform:translate(-50%,-50%);animation:ring 1.8s ease-out infinite}
+.s-phone .side{margin-left:4cqw;display:flex;flex-direction:column;gap:2cqw}
+
+/* 선택된 앞 카드 */
+.ring .c .fa{transition:box-shadow .35s ease}
+.ring .c.sel .fa{box-shadow:0 0 0 calc(var(--cw)*.014) var(--k),0 0 calc(var(--cw)*.12) calc(var(--cw)*-.01) color-mix(in srgb,var(--k) 55%,transparent),0 18px 40px -18px #12131855}
+/* 팝업 카드 자동 틸트 */
+.tilt .tw{animation:sway 7s ease-in-out infinite!important;transition:none}
+@keyframes sway{0%,100%{transform:rotateY(-11deg) rotateX(5deg) translateY(0)}25%{transform:rotateY(4deg) rotateX(8deg) translateY(-6px)}50%{transform:rotateY(11deg) rotateX(-4deg) translateY(0)}75%{transform:rotateY(-3deg) rotateX(-7deg) translateY(-5px)}}
+.tilt .gl{opacity:.9;animation:glare 7s ease-in-out infinite}
+@keyframes glare{0%,100%{--gx:20%;--gy:20%;background-position:0 0}50%{--gx:80%;--gy:60%}}
+@property --gx{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --gy{syntax:'<percentage>';inherits:true;initial-value:30%}
+.tst{position:fixed;left:50%;bottom:90px;top:auto;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 30px -12px #0008;white-space:nowrap}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.cpb kbd,.app .cap kbd{font:500 11.5px/1 "JetBrains Mono",monospace;border:1px solid #ffffff55;border-radius:6px;padding:3px 6px;margin-left:8px;opacity:.85}
+.app .cap .btn:not(.pri) kbd{border-color:var(--line);background:var(--soft);color:var(--mut)}
+@media(max-width:760px){.app .cap #qc2 kbd,.app .cap #more kbd{display:none}}
+
+.qbtn{width:40px;padding:0!important;justify-content:center;font-weight:900;font-size:17px}
+@media(min-width:1181px){.app .mrow{max-width:min(980px,calc(100vw - 700px))}}
+.kh{position:absolute;right:22px;bottom:16px;margin:0;font-size:12.5px;color:var(--mut);letter-spacing:.01em;white-space:nowrap;pointer-events:none}
+@media(max-width:1180px){.kh{display:none}}
+.fvn{font-style:normal;font:500 11.5px "JetBrains Mono",monospace;opacity:.7;margin-left:2px}.fvn:empty{display:none}
+.tbb#favf .star{color:#f5b301}.tbb#favf[aria-pressed=true] .star{color:#ffd45c}
+.em .fv{position:absolute;left:4cqw;bottom:3cqw;z-index:2;width:8cqw;height:8cqw;border-radius:50%;background:#fff;color:#f5b301;display:grid;place-items:center;font-size:5cqw;box-shadow:0 1cqw 2cqw -1cqw #0004}
+.fvb.on{color:#d99a00;border-color:#f5d27a;background:#fff8e1}
+.app .cap .fvb{width:38px;min-height:38px;font-size:17px}
+.pact{display:flex;gap:8px}.pact .btn{min-height:40px;padding:0 14px;font-size:13.5px}.pact kbd{font:500 11px "JetBrains Mono";border:1px solid var(--line);border-radius:5px;padding:2px 5px;margin-left:6px;color:var(--mut)}
+.mk{padding:32px 34px 34px!important}
+.mkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.mkg section{position:relative;background:var(--sur);border:1px solid var(--line);border-radius:20px;padding:22px 20px 20px}
+.mkg .mn{position:absolute;top:-12px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+.mkg h4{margin:6px 0 6px;font-size:17px;font-weight:900}
+.mkg p{margin:6px 0;font-size:14.5px;color:var(--ink2)}
+.mkg ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink2);display:grid;gap:6px}
+.mkg .md{margin:8px 0 0;background:#1d1f27;color:#e7e9f0;border-radius:14px;padding:12px 14px;font:500 12.5px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:keep-all}
+.mkg .md .k{color:#82aaff}
+.mkg .tip{font-size:13px;color:var(--mut)}
+.mkc{margin-top:12px;padding:12px;border-radius:14px;background:var(--soft)}
+.mkc b{font-size:14px}.mkc .pb{margin:8px 0;max-height:120px;overflow:auto;font-size:13px}
+.mkc .btn{width:100%;justify-content:center}
+@media(max-width:860px){.mkg{grid-template-columns:1fr}}
+
+.hello{width:min(920px,100%)!important;padding:0!important;overflow:hidden;border-radius:28px}
+.hx{position:absolute;right:16px;top:16px;z-index:3}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.hpic{position:relative;min-height:460px;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--acc) 26%,var(--sur)),transparent 60%),radial-gradient(circle at 80% 80%,#ffd27a55,transparent 55%),var(--soft);overflow:hidden}
+.hc{position:absolute;width:150px;height:200px;border-radius:16px;background:#fff;box-shadow:0 24px 40px -20px #12131866,0 0 0 1px #12131810;padding:16px;display:flex;flex-direction:column;gap:9px;color:#121318}
+.hc b{font:700 14px "JetBrains Mono",monospace;color:var(--acc)}
+.hc i{display:block;height:9px;border-radius:5px;background:#e4e6eb}.hc i.s{width:60%}
+.hc.h1{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);z-index:2;animation:hf 5s ease-in-out infinite}
+.hc.h2{left:12%;top:20%;transform:rotate(-14deg);opacity:.85}
+.hc.h3{right:10%;bottom:14%;transform:rotate(12deg);opacity:.85}
+.hc.h2 b{color:#0f9d58}.hc.h3 b{color:#f08c00}
+@keyframes hf{50%{transform:translate(-50%,-54%) rotate(1deg)}}
+.hrob{position:absolute;left:58%;top:22%;z-index:3;width:56px;height:56px;border-radius:18px;background:#121318;color:#fff;display:grid;place-items:center;font:900 18px Archivo,sans-serif;box-shadow:0 14px 26px -12px #0008;animation:hf2 3s ease-in-out infinite}
+@keyframes hf2{50%{transform:translateY(-8px) rotate(-6deg)}}
+.htx{padding:40px 40px 34px}
+.hk{margin:0;font-size:14px;font-weight:700;color:var(--acc)}
+.htx h3{margin:6px 0 0;font-size:clamp(28px,3.2vw,36px);font-weight:900;letter-spacing:-.04em;line-height:1.2}
+.htx h3 span{color:var(--acc)}
+.hd3{margin:14px 0 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.hl3{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.hl3 li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.hl3 em{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px/24px "Noto Sans KR";text-align:center;font-style:normal}
+.hl3 b{color:var(--ink);margin-right:6px}
+.hkeys{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:13px;color:var(--mut)}
+.hkeys kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:2px 7px;margin-right:4px;color:var(--ink)}
+.hgo{margin-top:22px;width:100%;justify-content:center;min-height:52px;font-size:16px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hpic{min-height:170px}.hc{width:96px;height:126px;padding:10px;gap:6px}.hc b{font-size:11px}.hrob{width:42px;height:42px;font-size:14px}.htx{padding:22px 22px 24px}.hkeys{display:none}}
+
+/* ===== 팝업 한 화면 맞춤 ===== */
+.ovs{max-height:calc(100dvh - 32px)}
+.mk{padding:26px 30px 28px!important}
+.mk .ovh{padding-bottom:4px}
+.mk h3.sec{font-size:clamp(22px,2.4vw,28px)}
+.mk .sub{margin-bottom:12px}
+.mkg{gap:14px;margin-top:10px}
+.mkg section{padding:20px 18px 16px;display:flex;flex-direction:column}
+.mkg h4{margin:4px 0 4px;font-size:16px}
+.mkg p{font-size:14px;margin:4px 0}
+.mkg ul{gap:4px;font-size:13.5px}
+.mkg .md{font-size:11.5px;line-height:1.5;padding:10px 12px}
+.mkg .tip{font-size:12.5px}
+.mkc{margin-top:auto;padding:12px}
+.mkc p{font-size:13px}
+@media(max-height:780px) and (min-width:761px){.mkg .md{font-size:11px;line-height:1.45}.mk .sub{display:none}.mkg ul li:nth-child(3){display:none}}
+/* 모바일: 단계 카드를 옆으로 넘기기 */
+@media(max-width:760px){
+ .ovs{padding:20px 18px 20px!important;max-height:calc(100dvh - 24px);overflow:hidden;display:flex;flex-direction:column}
+ .ovs .ovh{position:static;margin:0}
+ .ovs h3.sec{font-size:22px}.ovs .sub{font-size:13.5px;margin-bottom:8px}
+ .mkg,.how{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:14px 2px 6px;margin:0 -2px;scrollbar-width:none;flex:1;min-height:0;align-items:stretch}
+ .mkg>section,.how>div{flex:0 0 86%;scroll-snap-align:center;overflow:auto}
+ .ovs .warn{display:none}
+ .mkg .mn{position:static;margin-bottom:8px}
+ .hello{padding:0!important}
+ .swd{display:flex!important;justify-content:center;gap:6px;margin-top:8px}
+ .swd i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
+ .swd i.on{background:var(--ink);width:18px;border-radius:4px}
+ .hello{max-height:calc(100dvh - 24px)}
+}
+.swd{display:none}
+.logo #tot,.logo .st{display:none!important}
+.nmw{display:flex;flex-direction:column;gap:3px;line-height:1}
+.logo .by{font:500 11.5px/1 "Noto Sans KR",sans-serif;color:var(--mut);letter-spacing:.02em}
+.snd{width:40px;padding:0!important;justify-content:center;position:relative}
+.snd svg{width:18px;height:18px}.snd .off{display:none}
+.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:block;opacity:.55}
+.snd .eq{position:absolute;right:5px;bottom:6px;display:flex;gap:1px;align-items:flex-end;height:8px}
+.snd .eq b{width:2px;height:3px;background:var(--acc);border-radius:1px;animation:eqb .9s ease-in-out infinite}
+.snd .eq b:nth-child(2){animation-delay:.2s}.snd .eq b:nth-child(3){animation-delay:.4s}
+.snd[aria-pressed=false] .eq,.snd:not(.play) .eq{display:none}
+@keyframes eqb{50%{height:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ body{margin:0;background:transparent!important;overflow:hidden;--a:#495add;--k:#495add}body::before,body::after{display:none}.sc{inset:8px;container-type:inline-size}</style><div class=dm></div><script>const C={off:["Anthropic 공식","#e4002b"],think:["기획·생각 정리","#1f6feb"],write:["글쓰기·가르치기","#8a5cf6"],dev:["개발 습관","#0f9d58"],web:["웹·디자인","#f08c00"],media:["영상·미디어","#d6336c"],mkt:["홍보·마케팅","#0ca5b0"],agent:["에이전트 도구","#5c6b7a"],work:["협업툴·클라우드","#8d6e63"],off2:["다른 회사 공식 도구","#10a37f"],ai:["AI 모델·연구","#b08900"]};
+// [영문명, 한글명, 분류, 하는 일, 선생님 활용, 대상(a=누구나 d=개발자), 추천, 저장소, 설치수]
+const R=[
+["frontend-design","프런트엔드 디자인","off","웹페이지가 뻔한 템플릿처럼 보이지 않게 글꼴·색·배치에 디자인 감각을 더해요.","수업용 웹앱 첫 화면을 세련되게 다듬을 때","a",1,"anthropics/skills","1.2M"],
+["skill-creator","스킬 만들기 도우미","off","대화하면서 새 스킬을 만들고, 시험해 보고, 고쳐 줘요.","내 수업 규칙·업무 순서를 스킬 하나로 묶을 때","a",1,"anthropics/skills","446K"],
+["pptx","파워포인트","off","파워포인트(.pptx) 파일을 만들고, 읽고, 고쳐요.","연수 발표 자료를 PPT 파일로 받아야 할 때","a",1,"anthropics/skills","267K"],
+["pdf","PDF","off","PDF를 읽고 표를 뽑고, 합치고, 나누고, 양식 칸을 채워요.","공문 PDF에서 표만 뽑거나 여러 PDF를 하나로 합칠 때","a",1,"anthropics/skills","241K"],
+["docx","워드","off","워드(.docx) 문서를 만들고 기존 양식을 고쳐요.","가정통신문·계획서 양식에 내용 채우기","a",1,"anthropics/skills","229K"],
+["xlsx","엑셀","off","수식과 서식이 살아 있는 엑셀 파일을 만들고 정리해요.","성적 처리표, 명렬표 정리, 통계 계산","a",1,"anthropics/skills","209K"],
+["webapp-testing","웹앱 테스트","off","만든 웹앱을 실제 브라우저로 눌러 보며 잘 작동하는지 확인해요.","수업용 게임의 버튼이 다 작동하는지 자동 점검","d",0,"anthropics/skills","218K"],
+["mcp-builder","MCP 서버 만들기","off","Claude가 다른 서비스와 연결되는 통로(MCP 서버)를 만들어요.","학교에서 쓰는 도구를 Claude에 연결하는 실험","d",0,"anthropics/skills","150K"],
+["canvas-design","캔버스 디자인","off","포스터나 그림을 PNG·PDF 이미지로 디자인해요.","연수·행사 홍보 포스터 시안 만들기","a",1,"anthropics/skills","143K"],
+["web-artifacts-builder","웹 아티팩트 빌더","off","React·Tailwind로 화면이 여러 개인 복잡한 웹앱을 만들어요.","탭과 상태 저장이 많은 큰 웹앱을 만들 때","d",0,"anthropics/skills","126K"],
+["brand-guidelines","브랜드 가이드","off","정해 둔 색·글꼴 규칙을 모든 결과물에서 지켜요.","‘공학하는 기술쌤’ 색과 글꼴을 자료마다 통일","a",0,"anthropics/skills","125K"],
+["theme-factory","테마 공장","off","슬라이드·문서·웹페이지에 어울리는 색 테마를 골라 입혀요.","같은 자료를 학년별로 다른 테마로 꾸밀 때","a",0,"anthropics/skills","109K"],
+["doc-coauthoring","문서 함께 쓰기","off","질문을 주고받으며 문서를 단계별로 함께 써 나가요.","공모전 보고서, 연구계획서 초안 잡기","a",1,"anthropics/skills","108K"],
+["algorithmic-art","알고리즘 아트","off","p5.js 코드로 움직이는 생성 예술 작품을 만들어요.","코딩과 미술을 잇는 융합 수업 예시","a",0,"anthropics/skills","101K"],
+["internal-comms","업무 소통 글","off","공지, 주간 보고, FAQ 같은 조직 내부 글을 써요.","교과협의회 공지, 주간 업무 보고","a",0,"anthropics/skills","91K"],
+["slack-gif-creator","슬랙용 GIF","off","메신저 용량 제한에 맞춘 짧은 움짤을 만들어요.","수업 안내용 짧은 움직이는 그림","a",0,"anthropics/skills","85K"],
+["claude-api","Claude API","off","Claude API로 프로그램을 만들 때 정확한 사용법을 알려줘요.","직접 AI 피드백 앱을 만들 때","d",0,"anthropics/skills","85K"],
+["template-skill","스킬 빈 양식","off","새 스킬을 만들 때 출발점이 되는 기본 틀이에요.","연수 실습 ‘나의 첫 스킬 만들기’","a",1,"anthropics/skills","80K"],
+["grill-me","계획 심문","think","계획의 갈림길이 모두 정리될 때까지 날카로운 질문을 하나씩 던져요.","수업·연수·공모전 계획의 빈틈 점검","a",1,"mattpocock/skills","1.6M"],
+["grilling","라운드 심문","think","번호 붙은 질문 묶음과 추천 답을 함께 주며 빠르게 합의에 이르러요.","시간이 없을 때 계획 빠르게 점검","a",0,"mattpocock/skills","1.1M"],
+["grill-with-docs","문서 대조 심문","think","기존 코드·문서와 비교하며 설계를 검증하고 용어집을 고쳐요.","이미 만든 웹앱을 크게 바꾸기 전에","d",0,"mattpocock/skills","1.3M"],
+["to-questionnaire","질문지로 만들기","think","아직 못 정한 문제를 전문가에게 물을 질문지로 바꿔 줘요.","협의회 안건에 대한 동료 의견 받기","a",1,"mattpocock/skills","626K"],
+["wait-what","다시 쉽게","think","방금 받은 답을 더 쉬운 말로 다시 설명해요.","AI 답이 어렵게 느껴질 때 바로","a",1,"mattpocock/skills","577K"],
+["ask-matt","스킬 길잡이","think","지금 상황에 어떤 스킬을 쓰면 좋을지 골라 줘요.","스킬이 많아 뭘 쓸지 모를 때","a",0,"mattpocock/skills","898K"],
+["wayfinder","길찾기","think","막막한 일을 하나씩 알아볼 조사 과제로 쪼개요.","새 연구 주제나 처음 해 보는 업무 시작할 때","a",1,"mattpocock/skills","861K"],
+["to-spec","명세서로 정리","think","주고받은 대화를 기능 명세서(스펙)로 정리해요.","웹앱 기획서를 한 장으로 정리","a",0,"mattpocock/skills","863K"],
+["to-tickets","작업 카드로 쪼개기","think","큰 계획을 바로 실행할 수 있는 작은 작업 단위로 나눠요.","2주 프로젝트를 차시별 할 일로 나누기","a",0,"mattpocock/skills","859K"],
+["research","리서치","think","조사를 맡기면 출처가 달린 결과를 정리해 줘요.","수업 자료 배경지식, 연구 동향 조사","a",1,"mattpocock/skills","857K"],
+["prototype","시제품 먼저","think","본격적으로 만들기 전에 핵심 규칙만 작게 만들어 시험해요.","게임 규칙이 재미있는지 먼저 확인","a",0,"mattpocock/skills","1.1M"],
+["domain-modeling","용어·결정 기록","think","프로젝트 용어집과 중요한 결정 기록을 관리해요.","큰 프로젝트에서 용어가 헷갈릴 때","d",0,"mattpocock/skills","1M"],
+["handoff","인수인계 문서","think","길어진 대화를 요약 문서로 만들어 새 대화에서 이어가게 해요.","대화가 길어져 느려졌을 때 새 창으로 이어가기","a",1,"mattpocock/skills","1.1M"],
+["triage","요청 분류","think","들어온 요청·문제를 분류하고 바로 처리할 지시서를 써요.","쌓인 수정 요청을 우선순위대로 정리","d",0,"mattpocock/skills","1.1M"],
+["teach","개념 사전","write","익힌 개념을 짧고 정확한 정의로 정리하고 헷갈리는 동의어를 막아요.","단원별 핵심 용어집 만들기","a",1,"mattpocock/skills","1M"],
+["writing-fragments","생각 조각 모으기","write","머릿속 생각을 끄집어내 글감 조각으로 모아요.","블로그 글 쓰기 전 아이디어 꺼내기","a",1,"mattpocock/skills","574K"],
+["writing-shape","글 뼈대 잡기","write","흩어진 메모를 구조가 있는 글로 다듬어요.","연수 후기, 블로그 연재 글","a",1,"mattpocock/skills","575K"],
+["writing-beats","이야기 흐름 잡기","write","조사 메모를 흐름 있는 기사 형태로 바꿔요.","수업 사례를 읽기 좋은 이야기로","a",0,"mattpocock/skills","575K"],
+["writing-for-agents","AI에게 쓰는 글","write","스킬·CLAUDE.md처럼 AI가 읽을 지시문을 잘 쓰는 법을 알려줘요.","내 스킬 설명을 더 잘 쓰고 싶을 때","a",1,"mattpocock/skills","611K"],
+["scaffold-exercises","실습 문제 뼈대","write","번호가 붙은 강의 실습 폴더 구조를 만들어 줘요.","코딩 연수 실습 과제 세트 준비","d",0,"mattpocock/skills","572K"],
+["tdd","테스트 먼저 개발","dev","테스트를 먼저 쓰고 통과시키는 빨강-초록-정리 순서로 개발해요.","점수 계산처럼 틀리면 안 되는 기능 만들 때","d",0,"mattpocock/skills","1.2M"],
+["improve-codebase-architecture","코드 구조 개선","dev","얕고 흩어진 코드를 튼튼하고 시험하기 쉬운 덩어리로 묶어요.","커진 게임 코드를 정리할 때","d",0,"mattpocock/skills","1.3M"],
+["codebase-design","코드 설계 용어","dev","좋은 코드 구조를 이야기할 때 쓰는 공통 용어를 정리해 줘요.","AI와 구조를 논의할 때 말이 통하게","d",0,"mattpocock/skills","1M"],
+["diagnosing-bugs","버그 진단","dev","증상이 아니라 진짜 원인을 찾을 때까지 단계적으로 추적해요.","바이브코딩하다 고쳐도 계속 나는 오류","a",1,"mattpocock/skills","986K"],
+["code-review","코드 리뷰","dev","바뀐 코드가 기준·명세에 맞는지, 냄새나는 부분은 없는지 검토해요.","배포 전 마지막 점검","d",0,"mattpocock/skills","950K"],
+["implement","명세대로 구현","dev","정리된 명세를 보고 테스트를 먼저 쓰며 구현해요.","to-spec으로 정리한 기획을 실제로 만들 때","d",0,"mattpocock/skills","918K"],
+["git-guardrails-claude-code","깃 안전장치","dev","Claude Code가 작업을 날려 버리는 위험한 git 명령을 못 쓰게 막아요.","소중한 작업물을 실수로 지우지 않게","a",1,"mattpocock/skills","594K"],
+["setup-pre-commit","저장 전 자동 검사","dev","코드를 커밋할 때마다 형식·타입·테스트를 자동으로 검사해요.","여럿이 같이 만드는 프로젝트","d",0,"mattpocock/skills","583K"],
+["brainstorming","브레인스토밍","dev","만들기 전에 질문으로 아이디어를 다듬고 설계 문서를 남겨요.","새 웹앱·게임 아이디어 구체화","a",1,"obra/superpowers",""],
+["writing-plans","실행 계획 쓰기","dev","요구사항을 보고 단계별 상세 구현 계획을 써요.","큰 작업을 단계로 나눠 진행할 때","a",0,"obra/superpowers",""],
+["executing-plans","계획대로 실행","dev","써 둔 계획을 중간 점검을 두며 단계별로 실행해요.","계획 후 실제 제작 단계","a",0,"obra/superpowers",""],
+["test-driven-development","테스트 주도 개발","dev","실패하는 테스트부터 쓰고 통과시키는 방식을 철저히 지켜요.","정확성이 중요한 기능","d",0,"obra/superpowers",""],
+["systematic-debugging","체계적 디버깅","dev","원인 조사 → 패턴 분석 → 가설 검증 → 수정의 4단계로 버그를 잡아요.","땜질식 수정이 반복될 때","a",1,"obra/superpowers",""],
+["verification-before-completion","끝내기 전 확인","dev","‘다 됐어요’라고 말하기 전에 실제로 작동하는지 확인하게 해요.","AI가 고쳤다는데 그대로일 때","a",1,"obra/superpowers",""],
+["requesting-code-review","리뷰 요청하기","dev","큰 기능을 마치면 요구사항에 맞는지 검토를 받게 해요.","기능 완성 직후 점검","d",0,"obra/superpowers",""],
+["receiving-code-review","리뷰 반영하기","dev","받은 리뷰를 무작정 따르지 않고 따져 보고 반영해요.","동료 피드백 반영할 때","d",0,"obra/superpowers",""],
+["using-git-worktrees","작업 공간 분리","dev","기존 작업을 건드리지 않게 별도 작업 공간을 만들어요.","잘 되는 버전을 지키며 실험할 때","d",0,"obra/superpowers",""],
+["subagent-driven-development","하위 에이전트 개발","dev","작업마다 별도 AI 일꾼을 두고 검토하며 진행해요.","작업이 여러 갈래인 큰 프로젝트","d",0,"obra/superpowers",""],
+["dispatching-parallel-agents","동시 작업 분배","dev","서로 상관없는 일 여러 개를 AI 여러 명에게 동시에 맡겨요.","여러 페이지를 한꺼번에 만들 때","d",0,"obra/superpowers",""],
+["finishing-a-development-branch","작업 마무리","dev","작업 갈래를 합치거나 정리하는 마무리 절차를 안내해요.","기능 완성 후 정리","d",0,"obra/superpowers",""],
+["writing-skills","스킬 쓰기","dev","새 스킬을 모범 사례대로 만들고 시험해요.","스킬을 꼼꼼하게 만들고 싶을 때","a",0,"obra/superpowers",""],
+["using-superpowers","슈퍼파워 입문","dev","대화 시작부터 알맞은 스킬을 찾아 쓰도록 길들여요.","스킬 묶음을 처음 쓸 때","a",0,"obra/superpowers",""],
+["vercel-react-best-practices","React 성능 규칙","web","Vercel이 정리한 React·Next.js 성능 최적화 규칙을 적용해요.","React로 만든 앱이 느릴 때","d",0,"vercel-labs/agent-skills","942K"],
+["web-design-guidelines","웹 디자인 점검","web","화면 코드를 접근성·사용성 기준에 맞는지 검토해요.","태블릿에서 버튼이 작거나 글이 안 보일 때","a",1,"vercel-labs/agent-skills","919K"],
+["vercel-composition-patterns","React 조립 패턴","web","React 컴포넌트를 유연하게 조립하는 패턴을 알려줘요.","컴포넌트가 복잡해졌을 때","d",0,"vercel-labs/agent-skills",""],
+["vercel-react-native-skills","모바일 앱 규칙","web","React Native·Expo로 모바일 앱을 만들 때 모범 사례를 적용해요.","휴대폰 앱으로 만들고 싶을 때","d",0,"vercel-labs/agent-skills",""],
+["deploy-to-vercel","Vercel 배포","web","만든 웹사이트를 Vercel에 올려 링크로 공유해요.","GitHub Pages 대신 다른 배포처가 필요할 때","a",0,"vercel-labs/agent-skills",""],
+["next-best-practices","Next.js 규칙","web","Next.js 파일 구조·데이터 처리 규칙을 지켜요.","Next.js로 큰 사이트 만들 때","d",0,"vercel-labs/next-skills",""],
+["design-taste-frontend","디자인 감각","web","정해진 도구로 웹사이트를 만들고 브라우저로 결과를 확인해요.","AI 티 나지 않는 홍보 페이지","a",1,"leonxlnx/taste-skill","839K"],
+["hyperframes","하이퍼프레임 영상","media","프롬프트 하나로 애니메이션·자막·내레이션이 있는 영상을 만들어요.","수업 도입 영상, 유튜브 쇼츠","a",1,"heygen-com/hyperframes","1.7M"],
+["hyperframes-cli","하이퍼프레임 CLI","media","터미널에서 영상 구성을 만들고 미리 보고 렌더링해요.","영상 작업을 자동화할 때","d",0,"heygen-com/hyperframes","1.7M"],
+["hyperframes-registry","영상 효과 모음","media","움직이는 차트·데이터 시각화·화면 효과를 영상에 더해요.","통계 자료를 움직이는 영상으로","a",0,"heygen-com/hyperframes","1.4M"],
+["slideshow","슬라이드쇼 영상","media","넘겨 볼 수 있는 슬라이드형 영상을 만들어요.","연수 자료를 영상 슬라이드로","a",1,"heygen-com/hyperframes","597K"],
+["remotion-best-practices","리모션 영상 규칙","media","React로 영상을 만드는 Remotion에서 흔한 실수를 막아요.","코드로 영상을 만들 때","d",0,"remotion-dev/skills","947K"],
+["remotion-to-hyperframes","영상 형식 변환","media","Remotion 영상을 하이퍼프레임 형식으로 옮겨요.","두 도구를 오갈 때","d",0,"heygen-com/hyperframes","693K"],
+["seo-audit","검색 노출 점검","mkt","사이트가 검색에 잘 안 나오는 이유를 진단하고 고칠 순서를 정리해요.","블로그·포트폴리오 검색 노출 높이기","a",1,"coreyhaines31/marketingskills",""],
+["copywriting","카피라이팅","mkt","제목·소개 문구 같은 설득력 있는 글을 써요.","연수·강의 홍보 문구","a",1,"coreyhaines31/marketingskills",""],
+["copy-editing","문장 다듬기","mkt","이미 쓴 홍보 글을 읽기 쉽고 힘 있게 고쳐요.","공지문 최종 다듬기","a",0,"coreyhaines31/marketingskills",""],
+["marketing-psychology","설득 심리","mkt","사람이 행동하게 만드는 심리 원리를 문구·디자인에 적용해요.","참여 신청률을 높이는 안내문","a",0,"coreyhaines31/marketingskills",""],
+["social-content","SNS 콘텐츠","mkt","플랫폼마다 어울리는 게시물을 만들어요.","스레드·인스타 연재 게시물","a",1,"coreyhaines31/marketingskills",""],
+["content-strategy","콘텐츠 전략","mkt","주제를 묶고 무엇을 언제 낼지 발행 계획을 짜요.","유튜브·블로그 연재 계획","a",1,"coreyhaines31/marketingskills",""],
+["marketing-ideas","홍보 아이디어","mkt","상황에 맞는 홍보 아이디어 목록을 뽑아 줘요.","동아리·행사 홍보 방법 찾기","a",0,"coreyhaines31/marketingskills",""],
+["email-sequence","이메일 시리즈","mkt","순서가 이어지는 안내 메일 묶음을 써요.","연수 신청자 사전·사후 안내 메일","a",0,"coreyhaines31/marketingskills",""],
+["ab-testing","A/B 테스트","mkt","두 가지 안을 비교 실험하도록 설계해요.","안내문 두 버전 중 반응 좋은 쪽 찾기","a",0,"coreyhaines31/marketingskills",""],
+["pricing-strategy","가격 전략","mkt","가격 정하는 방법과 요금제 구성을 도와요.","유료 강의·자료 가격 정하기","a",0,"coreyhaines31/marketingskills",""],
+["programmatic-seo","대량 검색 페이지","mkt","템플릿과 데이터로 검색용 페이지를 대량으로 만들어요.","자료 모음 사이트를 키울 때","d",0,"coreyhaines31/marketingskills",""],
+["find-skills","스킬 찾기","agent","필요한 일을 말하면 알맞은 스킬을 찾아 설치까지 도와줘요.","스킬 탐색의 출발점 — 가장 많이 설치된 스킬","a",1,"vercel-labs/skills","4.5M"],
+["agent-browser","에이전트 브라우저","agent","AI가 사이트를 열고 양식을 채우고 화면을 캡처하게 해요.","웹 자료 수집을 자동으로","d",0,"vercel-labs/agent-browser","1.7M"],
+["caveman","원시인 말투","agent","군더더기 없이 아주 짧게 답하되 사실은 정확하게 지켜요.","긴 답이 부담스러울 때","a",0,"juliusbrussee/caveman","656K"],
+["karpathy-guidelines","카파시 지침","agent","AI 코딩에서 흔한 실수를 줄이는 작업 원칙을 담았어요.","바이브코딩 결과가 들쭉날쭉할 때","d",0,"forrestchang/andrej-karpathy-skills",""],
+["setup-matt-pocock-skills","스킬 묶음 초기 설정","agent","Matt Pocock 스킬을 쓸 저장소 설정을 한 번에 해 줘요.","위 기획·개발 스킬을 처음 쓸 때","d",0,"mattpocock/skills","1.2M"],
+["wizard","설정 마법사","agent","질문에 답하며 따라가는 설치 마법사 스크립트를 만들어요.","동료 교사용 설치 도구 만들기","d",0,"mattpocock/skills","680K"],
+["ai-sdk","Vercel AI SDK","agent","AI 기능(대화·도구 호출)을 웹앱에 넣는 SDK 사용법이에요.","웹앱에 AI 챗봇 넣기","d",0,"vercel/ai",""],
+["turborepo","터보레포","agent","여러 프로젝트를 한 저장소에서 빠르게 빌드하도록 설정해요.","앱이 많아져 한곳에 모을 때","d",0,"vercel/turborepo",""],
+["lark-doc","라크 문서","work","Lark(Feishu) 안에서 문서를 만들고 관리해요.","협업툴 연동 스킬의 예시","a",0,"","951K"],
+["lark-calendar","라크 일정","work","말로 Lark 캘린더 일정을 만들고 고쳐요.","말 한마디로 일정 등록하는 예시","a",0,"","947K"],
+["lark-workflow-meeting-summary","회의 요약","work","회의 내용을 요약하고 할 일을 뽑아요.","협의회 회의록 요약 아이디어","a",1,"","945K"],
+["lark-minutes","회의록 작성","work","통화·녹음에서 회의록을 만들어요.","녹음 파일로 회의록 만들기 아이디어","a",0,"","941K"],
+["lark-slides","라크 슬라이드","work","Lark 안에서 발표 자료를 만들어요.","협업툴 안에서 바로 발표자료","a",0,"","946K"],
+["azure-diagnostics","애저 진단","work","Microsoft Azure 서비스의 장애 원인을 진단해요.","클라우드 운영 스킬의 예시","d",0,"microsoft/azure-skills","783K"],
+["azure-resource-visualizer","클라우드 구조도","work","클라우드 자원 구성을 Mermaid 다이어그램으로 그려요.","시스템 구조를 그림으로 설명할 때","d",0,"microsoft/azure-skills","779K"],
+["google-agents-cli-workflow","구글 에이전트 워크플로","work","구글 ADK 에이전트를 만들고 평가하고 배포하는 순서를 안내해요.","구글 생태계로 AI 에이전트 만들기","d",0,"google/agents-cli","601K"],
+["emil-design-eng","에밀의 디자인 엔지니어링","web","간격·글꼴·상호작용·애니메이션의 작은 디테일까지 다듬는 UI 장인 철학을 담았어요.","웹앱이 ‘뭔가 어설퍼’ 보일 때 마감 손질","a",1,"emilkowalski/skills","492K"],
+["ui-ux-pro-max","UI/UX 프로 맥스","web","여러 디자인 스타일, 색 조합, 글꼴 짝, UX 규칙을 모은 디자인 지식창고예요.","웹앱 분위기·색·글꼴을 정할 때 출발점","a",1,"nextlevelbuilder/ui-ux-pro-max-skill","479K"],
+["impeccable","임페커블","web","뻔한 AI 디자인을 피하고, 기존 화면을 점검·다듬어 완성도 높은 UI로 만들어요.","이미 만든 수업 웹앱의 디자인을 업그레이드","a",1,"pbakaus/impeccable","444K"],
+["apple-design","애플식 디자인","web","애플의 부드럽고 자연스러운 인터페이스 원칙을 CSS·모션에 적용해요.","터치할 때 손맛 좋은 태블릿용 화면","a",1,"emilkowalski/skills","340K"],
+["animate","애니메이션 만들기","web","어떤 속성을 움직일지 고르는 것부터 코드까지, 목적 있는 움직임을 설계해요.","시뮬레이터의 단계 전환을 매끄럽게","a",1,"emilkowalski/skills","261K"],
+["animation-vocabulary","움직임 용어 사전","web","‘통통 튀게’ 같은 막연한 말을 정확한 웹 애니메이션 용어로 바꿔 줘요.","AI에게 원하는 움직임을 정확히 주문하기","a",1,"emilkowalski/skills","320K"],
+["improve-animations","애니메이션 점검","web","애니메이션 코드를 건드리지 않고 읽기만 하며 문제와 고칠 계획을 정리해요.","버벅이는 3D·전환 효과 원인 찾기","a",0,"emilkowalski/skills","309K"],
+["review-animations","애니메이션 리뷰","web","만든 애니메이션이 자연스럽고 목적에 맞는지 검토해요.","움직임이 과하거나 어색한지 확인","a",0,"emilkowalski/skills","346K"],
+["find-animation-opportunities","움직임 넣을 곳 찾기","web","움직임을 넣으면 좋아질 화면 순간을 찾아 레시피를 알려줘요.","밋밋한 학습 페이지에 생동감 더하기","a",1,"emilkowalski/skills","291K"],
+["pick-ui-library","UI 라이브러리 고르기","web","할 일에 맞는 UI 라이브러리 하나를 골라 추천해요.","어떤 도구로 만들지 고민될 때","a",0,"emilkowalski/skills","264K"],
+["sleek-design-mobile-apps","모바일 앱 디자인","web","iOS·안드로이드 화면을 모바일 우선 원칙으로 디자인해요.","학생 휴대폰에서 보는 웹앱","a",1,"sleekdotdesign/agent-skills",""],
+["high-end-visual-design","하이엔드 비주얼","web","어워드 수상작 수준의 비주얼과 모션을 목표로 하는 디자인 지침이에요.","포트폴리오·소개 페이지를 화려하게","a",0,"Leonxlnx/taste-skill",""],
+["shadcn","shadcn/ui","web","인기 UI 부품 모음 shadcn/ui 컴포넌트를 추가하고 꾸며요.","React 웹앱에 깔끔한 버튼·표·대화상자","d",0,"shadcn/ui","271K"],
+["figma-implement-design","피그마 → 코드","web","피그마 디자인을 실제 작동하는 코드로 1:1에 가깝게 옮겨요.","피그마로 그린 화면을 웹앱으로","a",1,"~Figma·OpenAI 공식",""],
+["figma-generate-library","피그마 디자인 시스템","web","코드에 있는 부품으로 피그마 디자인 시스템 라이브러리를 만들거나 갱신해요.","웹앱 부품을 피그마에서 관리","d",0,"~Figma 공식",""],
+["figma-use","피그마 직접 조작","web","피그마 플러그인 API로 캔버스에 직접 그리고 살펴봐요.","피그마 작업 자동화","d",0,"~Figma 공식",""],
+["figma","피그마 맥락 가져오기","web","Figma MCP 서버로 디자인 정보를 읽어 와 작업에 활용해요.","디자인 시안을 보며 코딩","a",0,"~OpenAI 공식",""],
+["frontend-skill","프런트엔드 스킬","web","눈에 띄는 랜딩 페이지와 웹앱을 만드는 OpenAI 공식 디자인 지침이에요.","연수 안내 페이지 만들기","a",1,"~OpenAI 공식",""],
+["design-md","디자인 문서 (DESIGN.md)","web","색·글꼴·규칙을 정리한 DESIGN.md 파일을 만들고 관리해요(구글 Stitch).","내 수업자료 디자인 규칙을 한 파일로","a",1,"~Google Stitch 공식",""],
+["enhance-prompt","디자인 프롬프트 다듬기","web","막연한 화면 요청을 디자인 명세가 담긴 프롬프트로 다듬어요(구글 Stitch).","AI에게 화면을 더 정확히 주문","a",1,"~Google Stitch 공식",""],
+["stitch-loop","디자인 ↔ 코드 반복","web","디자인과 코드를 오가며 고쳐 나가는 반복 작업 흐름이에요(구글 Stitch).","시안 → 코드 → 수정을 빠르게","a",0,"~Google Stitch 공식",""],
+["react-components","Stitch → React","web","구글 Stitch 디자인을 React 컴포넌트로 바꿔요.","Stitch 시안을 실제 코드로","d",0,"~Google Stitch 공식",""],
+["shadcn-ui","Stitch용 shadcn","web","shadcn/ui로 UI 부품을 만드는 Stitch 공식 지침이에요.","Stitch와 shadcn 함께 쓰기","d",0,"~Google Stitch 공식",""],
+["web-perf","웹 성능 점검","web","로딩 속도 지표(Core Web Vitals)와 느리게 만드는 원인을 점검해요.","학교 와이파이에서 느린 웹앱 원인 찾기","a",1,"~Cloudflare 공식",""],
+["develop-web-game","웹 게임 개발","web","브라우저로 직접 플레이 테스트하며 웹 게임을 반복 개선해요.","수업용 게임을 만들고 버그 잡기","a",1,"~OpenAI 공식",""],
+["imagegen","이미지 생성","media","OpenAI 이미지 API로 그림을 만들고 고쳐요.","수업 자료 삽화·게임 캐릭터","a",1,"~OpenAI 공식",""],
+["sora","소라 영상","media","Sora API로 짧은 영상을 만들고 변형해요.","수업 도입용 짧은 영상","a",0,"~OpenAI 공식",""],
+["speech","음성 만들기","media","글을 자연스러운 음성으로 바꿔요.","영상 내레이션, 듣기 자료","a",1,"~OpenAI 공식",""],
+["figma-to-video","피그마 → 영상","media","피그마 디자인을 하이퍼프레임 영상으로 가져와 움직여요. (스킬 이름: figma)","디자인 시안을 소개 영상으로","a",0,"heygen-com/hyperframes","508K"],
+["remotion-captions","리모션 자막","media","영상 자막을 만들고 화면에 표시해요.","수업 영상 자막 자동 생성","a",1,"remotion-dev/skills","455K"],
+["remotion-maps","지도 애니메이션","media","지도를 움직이는 영상으로 만들어요.","지리·물류 경로를 영상으로","a",0,"remotion-dev/skills","422K"],
+["remotion-create","리모션 시작하기","media","새 Remotion 영상 프로젝트를 만들어 줘요.","코드로 영상 만들기 첫걸음","d",0,"remotion-dev/skills","456K"],
+["remotion-render","리모션 렌더링","media","정지 이미지·투명 배경 영상을 뽑아내는 명령을 알려줘요.","완성 영상 내보내기","d",0,"remotion-dev/skills","459K"],
+["remotion-studio","리모션 스튜디오","media","브라우저에서 영상을 미리 보는 Remotion Studio를 띄워요.","영상 확인하며 수정","d",0,"remotion-dev/skills","417K"],
+["higgsfield-generate","광고 레퍼런스 생성","media","영상에서 다시 쓸 수 있는 광고 참고 자료를 만들어요.","홍보 영상 스타일 참고","a",0,"higgsfield-ai/skills","273K"],
+["jupyter-notebook","주피터 노트북","ai","깔끔하고 다시 실행해도 같은 결과가 나오는 주피터 노트북을 만들어요.","파이썬 데이터 분석 수업 자료","a",1,"~OpenAI 공식",""],
+["spreadsheet","스프레드시트","off2","스프레드시트를 만들고 분석하고 차트로 보여줘요(OpenAI).","학생 설문 결과 분석","a",0,"~OpenAI 공식",""],
+["doc","워드 문서","off2","서식을 유지하며 .docx 문서를 읽고 만들고 고쳐요(OpenAI).","공문·계획서 양식 작업","a",0,"~OpenAI 공식",""],
+["playwright","플레이라이트","off2","브라우저 이동과 양식 입력을 자동화해요(OpenAI).","웹앱 자동 시연·테스트","d",0,"~OpenAI 공식",""],
+["notion-knowledge-capture","노션 지식 정리","work","대화 내용을 구조화된 노션 위키 문서로 정리해요(OpenAI).","연수 대화를 노션 자료로","a",0,"~OpenAI 공식",""],
+["linear","리니어","work","Linear 이슈·프로젝트·팀 업무를 관리해요(OpenAI).","개발 팀 프로젝트 관리","d",0,"~OpenAI 공식",""],
+["gh-fix-ci","CI 오류 고치기","off2","GitHub에서 실패한 자동 검사를 찾아 고쳐요(OpenAI).","배포가 자꾸 실패할 때","d",0,"~OpenAI 공식",""],
+["gh-address-comments","PR 코멘트 반영","off2","GitHub PR에 달린 리뷰·이슈 코멘트를 반영해요(OpenAI).","협업 저장소 리뷰 반영","d",0,"~OpenAI 공식",""],
+["netlify-deploy","넷리파이 배포","off2","Netlify에 사이트를 자동으로 배포해요.","웹앱을 링크로 공유","a",0,"~OpenAI·Netlify 공식",""],
+["cloudflare-deploy","클라우드플레어 배포","off2","Cloudflare Workers·Pages에 앱을 배포해요.","무료로 웹앱 올리기","a",0,"~OpenAI 공식",""],
+["gemini-api-dev","제미나이 API 개발","ai","Gemini API로 앱을 만들 때 모범 사례를 알려줘요.","구글 시트+제미나이 피드백 시스템","a",1,"~Google 공식",""],
+["gemini-live-api-dev","제미나이 실시간 대화","ai","주고받는 실시간 음성·대화 앱을 만들어요.","말로 대화하는 학습 도우미","d",0,"~Google 공식",""],
+["vertex-ai-api-dev","버텍스 AI 개발","ai","구글 클라우드 Vertex AI에서 Gemini 앱을 만들어요.","학교·기관 규모 AI 서비스","d",0,"~Google 공식",""],
+["gws-drive","구글 드라이브","work","구글 드라이브 파일·폴더·공유 드라이브를 관리해요.","수업 자료 폴더 정리 자동화","a",1,"~Google Workspace 공식",""],
+["gws-sheets","구글 시트","work","구글 시트를 읽고 써요.","학생 응답 시트 자동 정리","a",1,"~Google Workspace 공식",""],
+["gws-gmail","지메일","work","지메일을 읽고 보내고 정리해요.","안내 메일 초안·정리","a",0,"~Google Workspace 공식",""],
+["gws-calendar","구글 캘린더","work","구글 캘린더 일정을 관리해요.","연수·출장 일정 등록","a",0,"~Google Workspace 공식",""],
+["gws-workflow","워크스페이스 자동화","work","드라이브·시트·메일·캘린더를 잇는 업무 흐름을 자동화해요.","설문 → 시트 → 메일 안내를 한 번에","a",1,"~Google Workspace 공식",""],
+["meeting-intelligence","회의 준비","work","노션에 있는 자료로 회의 준비물을 만들어요.","협의회 안건 자료 준비","a",1,"~Notion 공식",""],
+["spec-to-implementation","명세 → 노션 할 일","work","기술 명세를 노션 작업 목록으로 바꿔요.","프로젝트 계획을 할 일 보드로","a",0,"~Notion 공식",""],
+["transformers.js","브라우저 AI 모델","ai","AI 모델을 서버 없이 브라우저에서 바로 돌려요.","카메라로 AI 학습 원리를 체험하는 웹앱","a",1,"~Hugging Face 공식",""],
+["hugging-face-datasets","허깅페이스 데이터셋","ai","데이터셋을 만들고 관리하고 SQL로 조회해요.","AI 수업용 데이터 준비","d",0,"~Hugging Face 공식",""],
+["hugging-face-model-trainer","모델 학습","ai","TRL로 언어 모델을 직접 학습시켜요.","AI 모델 학습 원리 심화","d",0,"~Hugging Face 공식",""],
+["hf-cli","허깅페이스 CLI","ai","허깅페이스 허브를 명령어로 다뤄요.","모델·데이터 내려받기","d",0,"~Hugging Face 공식",""],
+["paper-context-resolver","논문 재현 정보 찾기","ai","원 논문에서 데이터 분할·평가 방식 같은 재현 정보를 찾아와요.","대학원 논문 실험 재현","a",0,"lllllllama/rigorpilot-skills","509K"],
+["repo-intake-and-plan","낯선 저장소 파악","ai","처음 보는 코드 저장소를 빠르게 훑고 가장 작은 목표를 정해요.","남이 만든 코드 살펴보기","a",0,"lllllllama/rigorpilot-skills","509K"],
+["ai-research-reproduction","연구 코드 재현","ai","딥러닝 저장소를 README대로 기록을 남기며 재현해요.","논문 코드 실습","d",0,"lllllllama/rigorpilot-skills","369K"],
+["safe-debug","안전한 디버깅","ai","코드를 바꾸기 전에 오류를 망가뜨리지 않고 진단해요.","AI 실험 오류 진단","d",0,"lllllllama/rigorpilot-skills","369K"],
+["agents-md","AGENTS.md 만들기","agent","AI 코딩 도구가 읽을 프로젝트 안내서(AGENTS.md)를 만들고 관리해요.","내 프로젝트 규칙을 AI에게 알려주기","a",1,"~Sentry 공식",""],
+["find-bugs","버그 찾기","dev","코드에서 버그를 찾아 알려줘요.","배포 전 숨은 버그 점검","a",1,"~Sentry 공식",""],
+["agents-sdk","클라우드플레어 에이전트","dev","예약·상태 저장이 되는 AI 에이전트를 만들어요.","항상 켜져 있는 AI 도우미","d",0,"~Cloudflare 공식",""],
+["building-mcp-server-on-cloudflare","원격 MCP 서버","dev","도구와 로그인 기능이 있는 원격 MCP 서버를 만들어요.","여러 사람이 쓰는 AI 연결 도구","d",0,"~Cloudflare 공식",""],
+["wrangler","랭글러","dev","Cloudflare Workers와 저장소를 배포·관리해요.","Cloudflare로 웹앱 운영","d",0,"~Cloudflare 공식",""],
+["stripe-best-practices","스트라이프 결제","dev","Stripe 결제 연동을 안전하게 만드는 모범 사례예요.","결제 기능이 필요할 때","d",0,"~Stripe 공식",""],
+["supabase","수파베이스","dev","데이터베이스·로그인·실시간·저장소를 쓰는 최신 Supabase 지침이에요.","여러 학생이 함께 접속하는 멀티플레이 웹앱","d",0,"supabase/agent-skills","378K"],
+["supabase-postgres-best-practices","Postgres 성능 규칙","dev","Postgres 질의와 표 설계에 성능 규칙을 적용해요.","데이터가 많아진 웹앱","d",0,"supabase/agent-skills","502K"],
+["building-native-ui","네이티브 앱 화면","dev","Expo Router로 앱 화면·스타일·애니메이션을 만들어요.","진짜 앱으로 만들고 싶을 때","d",0,"~Expo 공식",""],
+["expo-deployment","Expo 앱 배포","dev","Expo 앱을 실제 배포해요.","앱 스토어 출시","d",0,"~Expo 공식",""],
+["netlify-functions","넷리파이 함수","dev","서버 없이 API와 백그라운드 작업을 만들어요.","웹앱에 간단한 서버 기능","d",0,"~Netlify 공식",""],
+["cloud-solution-architect","클라우드 설계","dev","잘 설계된 Azure 클라우드 시스템을 계획해요.","큰 서비스 구조 설계","d",0,"~Microsoft 공식",""],
+["prisma-database-setup","프리즈마 DB 설정","dev","Prisma ORM을 여러 데이터베이스와 연결해요.","데이터베이스 처음 붙일 때","d",0,"prisma/skills","453K"],
+["neon-postgres","네온 Postgres","dev","Neon 서버리스 Postgres 설정·분기·연결 방법을 안내해요.","무료 클라우드 DB","d",0,"neondatabase/agent-skills","323K"],
+["loop-me","스스로 심문하기","think","현재 폴더를 작업 공간 삼아 스스로를 심문해 실행 가능한 명세를 만들어요.","혼자 기획을 끝까지 밀어붙일 때","a",0,"mattpocock/skills","534K"],
+["batch-grill-me","묶음 심문","think","이미 정해진 것을 바탕으로 한 번에 여러 질문을 던지는 심문이에요.","질문을 한꺼번에 받고 싶을 때","a",1,"mattpocock/skills",""],
+["zoom-out","큰 그림 보기","think","세부에 빠진 AI가 한 단계 위에서 전체 구조를 보게 해요.","작은 수정만 반복하며 길을 잃었을 때","a",1,"mattpocock/skills",""],
+["to-prd","기획서(PRD) 쓰기","think","정리된 대화를 문제·해결·사용자 이야기가 담긴 기획서로 만들어요.","웹앱·공모전 기획서","a",1,"mattpocock/skills",""],
+["retro","회고","think","작업을 돌아보며 잘된 점·아쉬운 점·다음 할 일을 정리해요.","수업·연수 끝난 뒤 돌아보기","a",1,"mattpocock/skills","410K"],
+["claude-handoff","백그라운드 인계","think","진행 중인 일을 민감 정보는 지운 요약과 함께 새 Claude에게 넘겨요.","긴 작업을 새 대화로 넘기기","a",0,"mattpocock/skills","515K"],
+["write-a-skill","스킬 쓰기 (Matt)","write","구조와 단계적 공개 원칙을 지켜 새 스킬을 만들어요.","나만의 스킬 만들기 실습","a",1,"mattpocock/skills",""],
+["pr","PR 작성","dev","변경 사항을 정리해 풀 리퀘스트를 만들어요.","협업 저장소에 변경 제안","d",0,"mattpocock/skills","297K"],
+["implement-spec","명세 구현 흐름","dev","명세를 바탕으로 구현하는 작업 흐름을 프로젝트에 적용해요.","기획서대로 만들기","d",0,"mattpocock/skills","413K"],
+["migrate-to-shoehorn","테스트 타입 안전하게","dev","TypeScript 테스트의 위험한 형 변환을 안전한 방식으로 바꿔요.","TypeScript 프로젝트 정리","d",0,"mattpocock/skills","568K"],
+["setup-ts-deep-modules","모듈 경계 지키기","dev","TypeScript 프로젝트에서 모듈 사이 경계를 자동으로 지키게 해요.","큰 프로젝트 구조 관리","d",0,"mattpocock/skills","460K"],
+["caveman-compress","설정 파일 압축","agent","CLAUDE.md 같은 설정 파일을 짧게 줄여 토큰을 아껴요.","AI 사용량을 줄이고 싶을 때","a",0,"juliusbrussee/caveman","455K"],
+["caveman-commit","짧은 커밋 메시지","agent","규칙에 맞는 아주 짧은 커밋 메시지를 써요.","깃 기록 깔끔하게","d",0,"juliusbrussee/caveman","452K"],
+["caveman-review","한 줄 코드 리뷰","agent","고칠 점만 남긴 한 줄짜리 리뷰를 달아요.","빠른 코드 점검","d",0,"juliusbrussee/caveman","448K"],
+["caveman-stats","절약량 보기","agent","원시인 모드로 아낀 토큰과 비용을 보여줘요.","사용량 확인","a",0,"juliusbrussee/caveman","399K"],
+["cavecrew","원시인 팀","agent","여러 하위 AI에게 일을 맡기고 압축된 결과만 받아요.","큰 작업을 짧게 보고받기","d",0,"juliusbrussee/caveman","393K"],
+["ai-seo","AI 검색 최적화","mkt","ChatGPT·AI 검색 답변에 내 글이 인용되도록 최적화해요.","블로그가 AI 답변에 소개되게","a",1,"coreyhaines31/marketingskills",""],
+["page-cro","랜딩 페이지 개선","mkt","배치·버튼·신뢰 요소를 손봐 신청·클릭이 늘도록 해요.","연수 신청 페이지 개선","a",1,"coreyhaines31/marketingskills",""],
+["analytics-tracking","방문 분석 설정","mkt","구글 애널리틱스 설정과 이벤트 추적을 도와요.","웹앱 사용 현황 파악","a",0,"coreyhaines31/marketingskills",""],
+["product-marketing-context","소개 기본 정보","mkt","제품·서비스의 대상·강점 같은 기본 정보를 한 번 정리해 다른 스킬이 함께 써요.","내 채널 소개 기본 문서","a",0,"coreyhaines31/marketingskills",""],
+["cold-email","첫 연락 메일","mkt","처음 연락하는 상대에게 보낼 메일과 후속 메일을 써요.","강의 제안·협업 요청 메일","a",0,"coreyhaines31/marketingskills",""],
+["site-architecture","사이트 구조 설계","mkt","페이지 구성과 메뉴 구조를 짜요.","자료실·포트폴리오 사이트 메뉴 정리","a",0,"coreyhaines31/marketingskills",""],
+["ad-creative","광고 문구 대량 제작","mkt","여러 형식의 광고 문구를 한꺼번에 만들고 다듬어요.","행사 홍보 문구 여러 안 받기","a",0,"coreyhaines31/marketingskills",""]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/·/g,"\u2060·\u2060");
+const G={off:'<path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/>',think:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',write:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',dev:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',web:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>',media:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',mkt:'<path d="M3 10v4h4l8 5V5l-8 5H3zM18.5 9a4 4 0 0 1 0 6"/>',agent:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16h5"/>',work:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 7l3.5 4M7 17l3.5-4M14 12h3"/>',off2:'<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 8v8M8 10l8 4M16 10l-8 4"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${G[k]}</svg>`;
+// ---------- 카드 장면 ----------
+const SC={
+doc:()=>`<div class="w"><div class="h"></div><div class="ln l"></div><div class="ln m"></div><div class="ln l"></div><div class="tl"><div class="ln" style="--tw:48%"></div><span class="cur"></span></div></div>`,
+slides:()=>`<div class="w"><div class="tr"><div class="sl"><b>오늘의 수업</b><div class="ln m"></div><div class="ln s"></div></div><div class="sl"><div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:95%"></i></div></div></div><div class="dots"><i></i><i></i><i></i></div></div>`,
+sheet:()=>`<div class="w"><div class="g">${["","A","B","C","D","1","82","91","77","88","2","95","68","90","73","3","70","88","∑","84"].map((x,j)=>`<i class="${j<5||j%5==0?"h":""}${j==18?" on":""}">${x}</i>`).join("")}</div></div>`,
+pdf:()=>`<div class="pg a"><div class="t">PDF</div><div class="ln l"></div><div class="ln m"></div><div class="ln l"></div><div class="ln s"></div></div><div class="pg b"><div class="t">PDF</div><div class="ln m"></div><div class="ln l"></div><div class="ln s"></div><div class="ln m"></div></div>`,
+chat:(r)=>{const q=/grill|question|loop|batch/.test(r[0])?["목표가 정확히 뭐죠?","학생 참여 높이기!","그럼 실패하면요?"]:/wait|eli5|teach/.test(r[0])?["쉽게 설명해 줘","레고처럼 생각해요!",""]:["아이디어 있어요","좋아요, 더 구체적으로?",""];
+ return `<div class="bub ai">${q[0]}</div><div class="bub me">${q[1]}</div><div class="bub ai">${q[2]||'<span class="dots3"><i></i><i></i><i></i></span>'}</div>`},
+code:()=>`<div class="w dk"><div class="cl"><i class="n"></i><i class="a" style="width:10cqw"></i><i class="b" style="width:16cqw"></i></div><div class="cl"><i class="n"></i><i class="e ind" style="width:12cqw"></i><i class="d" style="width:20cqw"></i></div><div class="cl"><i class="n"></i><i class="c ind" style="width:26cqw"></i></div><div class="cl"><i class="n"></i><i class="a ind" style="width:8cqw"></i><i class="b" style="width:12cqw"></i><i class="cur"></i></div><div class="cl"><i class="n"></i><i class="e" style="width:6cqw"></i></div></div>`,
+test:()=>`<div class="w">${[0,1,2].map(()=>`<div class="r"><span class="ck"></span><div class="ln"></div></div>`).join("")}<span class="pill ok">통과 3/3</span></div>`,
+bug:()=>`<div class="w"><div class="ln l"></div><div class="ln m"></div><div class="ln err"></div><div class="ln l"></div><div class="ln s"></div></div><span class="mg"></span>`,
+term:(r)=>`<div class="w"><div class="bar3"><i></i><i></i><i></i></div><div class="cmd">$ <b>npx</b> skills add ${esc(r[0].slice(0,12))}</div><div class="out">✓ 설치 완료</div></div>`,
+browser:()=>`<div class="w"><div class="top"><i></i><i></i><i></i></div><div class="hero"><span class="pill">시작하기</span></div><div class="cards"><i></i><i></i><i></i></div></div><span class="ptr"></span>`,
+palette:()=>`<div class="sw"><i style="background:var(--k)"></i><i style="background:#1d1f27"></i><i style="background:#f5c26b"></i><i style="background:#e9ecf2"></i></div><div class="aa">Aa<small>제목 · 본문 · 캡션</small></div>`,
+motion:()=>`<svg viewBox="0 0 140 80"><path d="M10 64 C 50 64, 60 12, 130 12" fill="none" stroke="#d5d8df" stroke-width="2" stroke-dasharray="3 3"/><circle class="ghost" cx="10" cy="64" r="7" fill="var(--k)"/><g class="ball"><circle cx="20" cy="40" r="9" fill="var(--k)"/></g></svg>`,
+video:()=>`<div class="w"><span class="play"></span><div class="tl"><i></i><b></b></div></div>`,
+caption:()=>`<div class="w"><span class="hd"></span><span class="sub">안녕하세요, 여러분!</span></div>`,
+image:()=>`<div class="w"><svg viewBox="0 0 100 70" preserveAspectRatio="none"><circle cx="74" cy="20" r="8" fill="#ffc531"/><path d="M0 70 L30 34 L50 54 L66 40 L100 70Z" fill="var(--k)" opacity=".75"/><path d="M0 70 L22 50 L44 70Z" fill="var(--k)"/></svg><span class="sp" style="left:12%;top:12%">✦</span><span class="sp b" style="left:40%;top:8%">✦</span></div>`,
+audio:()=>[34,58,80,46,92,64,38,72,50,30].map((h,j)=>`<i style="--h:${h*0.4}cqw;--d:${j*0.09}s"></i>`).join(""),
+chart:()=>`<div class="w"><span class="pill tg2">▲ 상승</span><div class="bars">${[30,45,38,62,78,96].map(h=>`<i style="--h:${h}%"></i>`).join("")}</div></div>`,
+ab:()=>`<div class="w"><b>A</b><i style="width:60%"></i><i style="width:80%"></i></div><div class="w win"><b>B</b><span class="crown">👑</span><i style="width:90%"></i><i style="width:70%"></i></div>`,
+social:()=>`<div class="w"><div class="hd"><span class="av"></span><div class="ln s" style="margin:0;flex:1"></div></div><div class="im"></div><div class="rx"><span class="ht">♥</span>128 <span style="margin-left:auto;color:#7a7e8a;font-weight:500">공유</span></div></div>`,
+email:()=>`<svg viewBox="0 0 90 70"><rect x="12" y="24" width="66" height="42" rx="5" fill="color-mix(in srgb,var(--k) 25%,#fff)"/><g class="paper"><rect x="20" y="8" width="50" height="40" rx="3" fill="#fff" stroke="#e4e6eb"/><rect x="26" y="15" width="26" height="4" rx="2" fill="var(--k)"/><rect x="26" y="24" width="36" height="3" rx="1.5" fill="#e4e6eb"/><rect x="26" y="31" width="30" height="3" rx="1.5" fill="#e4e6eb"/></g><path d="M12 30 L45 52 L78 30 V66 H12Z" fill="var(--k)"/></svg>`,
+calendar:()=>`<div class="w"><div class="hd"></div><div class="g">${Array.from({length:21},(_,j)=>`<i class="${j==10?"on":""}"></i>`).join("")}</div><span class="pill ev">연수 2시</span></div>`,
+meeting:()=>`<div class="w"><div class="r"><span class="av k"></span><div class="ln"></div></div><div class="r"><span class="av"></span><div class="ln" style="width:70%;flex:none"></div></div><div class="r"><span class="av k"></span><div class="ln"></div></div><span class="pill sum">요약 · 할 일 3개</span></div>`,
+kanban:()=>`${["할 일","진행","완료"].map(t=>`<div class="col"><b>${t}</b><div class="cd2"></div><div class="cd2"></div></div>`).join("")}<div class="cd2 mv"></div>`,
+steps:()=>`<div class="rw">${[1,2,3].map((n,j)=>`<span class="st" style="--d:${j*0.7}s">${n}</span>${j<2?`<span class="bar" style="--d:${j*0.7}s"><i></i></span>`:""}`).join("")}</div>`,
+git:()=>`<svg viewBox="0 0 140 70"><path d="M10 50 H130" stroke="#9aa0ad" stroke-width="3"/><path d="M40 50 C 55 50, 55 22, 70 22 H95 C 108 22, 108 50, 120 50" fill="none" stroke="var(--k)" stroke-width="3"/>${[[10,50,"#9aa0ad"],[40,50,"#9aa0ad"],[70,22,"var(--k)"],[95,22,"var(--k)"],[120,50,"#1d1f27"]].map(([x,y,c],j)=>`<circle class="dot" style="animation-delay:${j*0.3}s" cx="${x}" cy="${y}" r="6" fill="#fff" stroke="${c}" stroke-width="3"/>`).join("")}</svg>`,
+agents:()=>`<svg viewBox="0 0 140 80">${[[25,18],[115,18],[25,62],[115,62]].map(([x,y])=>`<path class="lk" d="M70 40 L${x} ${y}" stroke="var(--k)" stroke-width="2"/>`).join("")}${[[25,18],[115,18],[25,62],[115,62]].map(([x,y],j)=>`<g class="nd" style="animation-delay:${j*0.3}s"><rect x="${x-9}" y="${y-8}" width="18" height="16" rx="5" fill="#fff" stroke="#c9cdd6"/><circle cx="${x-3}" cy="${y}" r="1.6" fill="#1d1f27"/><circle cx="${x+3}" cy="${y}" r="1.6" fill="#1d1f27"/></g>`).join("")}<rect x="58" y="28" width="24" height="24" rx="7" fill="var(--k)"/><circle cx="66" cy="40" r="2.2" fill="#fff"/><circle cx="74" cy="40" r="2.2" fill="#fff"/></svg>`,
+search:()=>`<div class="w">${[0,1,2,3].map(j=>`<div class="r${j==2?" hit":""}"><i></i><div class="ln" style="width:${[80,60,70,50][j]}%;flex:none"></div></div>`).join("")}</div><span class="mg"></span>`,
+db:()=>`<svg viewBox="0 0 40 54"><ellipse cx="20" cy="8" rx="16" ry="6" fill="var(--k)"/><path d="M4 8 V44 C4 52 36 52 36 44 V8" fill="color-mix(in srgb,var(--k) 70%,#fff)"/><path d="M4 20 C4 28 36 28 36 20 M4 32 C4 40 36 40 36 32" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="20" cy="8" rx="16" ry="6" fill="var(--k)"/></svg><div class="rows">${[0,1,2].map(j=>`<i style="--d:${j*0.4}s"></i>`).join("")}</div>`,
+deploy:()=>`<svg viewBox="0 0 100 70"><path d="M28 52 C 12 52 12 32 28 32 C 30 16 56 14 62 28 C 80 24 86 52 70 52Z" fill="color-mix(in srgb,var(--k) 22%,#fff)" stroke="var(--k)" stroke-width="2"/><g class="ar"><path d="M50 56 V34 M42 42 L50 34 L58 42" fill="none" stroke="var(--k)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="pill">배포 완료 ✓</span>`,
+figma:()=>`<div class="w"><span class="fr sel" style="left:5cqw;top:5cqw;width:24cqw;height:30cqw"></span><span class="fr" style="left:33cqw;top:5cqw;width:30cqw;height:13cqw"></span><span class="fr" style="left:33cqw;top:21cqw;width:30cqw;height:14cqw"></span><span class="cur"><span>선생님</span></span></div>`,
+notebook:()=>`<div class="w"><div class="cell"><b>In [1]</b><div class="ln k" style="width:60%;flex:none"></div></div><div class="cell"><b>In [2]</b><div class="ln" style="width:40%;flex:none"></div></div><div class="out">${[40,70,55,90,65].map(h=>`<i style="--h:${h}%"></i>`).join("")}</div></div>`,
+neural:()=>{const L1=[16,40,64],L2=[10,30,50,70],L3=[28,52];let s="";for(const a of L1)for(const b of L2)s+=`<path class="e" d="M20 ${a} L70 ${b}" stroke="#c9cdd6"/>`;for(const a of L2)for(const b of L3)s+=`<path class="e" d="M70 ${a} L120 ${b}" stroke="#c9cdd6"/>`;
+ return `<svg viewBox="0 0 140 80">${s}${L1.map((y,j)=>`<circle class="n" style="--d:${j*0.2}s" cx="20" cy="${y}" r="6" fill="#fff" stroke="var(--k)" stroke-width="2.5"/>`).join("")}${L2.map((y,j)=>`<circle class="n" style="--d:${0.6+j*0.15}s" cx="70" cy="${y}" r="6" fill="var(--k)"/>`).join("")}${L3.map((y,j)=>`<circle class="n" style="--d:${1.2+j*0.2}s" cx="120" cy="${y}" r="7" fill="#1d1f27"/>`).join("")}</svg>`},
+skill:()=>`<div class="w"><div class="fn">SKILL.md</div><div class="yaml"><div class="ln k s" style="margin:.6cqw 0"></div><div class="ln m" style="margin:.6cqw 0"></div></div><div class="ln l"></div><div class="ln m"></div></div><span class="badge">✦</span>`,
+handoff:()=>`<div class="w"><div class="ln k s"></div><div class="ln l"></div><div class="ln m"></div><div class="ln l"></div></div><span class="ar">➜</span><div class="w b"><div class="ln k s"></div><div class="ln m"></div><div class="ln s"></div></div>`,
+compress:()=>`<div class="w"><div class="ln l"></div><div class="ln l"></div><div class="ln l"></div><div class="ln m"></div><span class="pill">짧게!</span></div>`,
+shield:()=>`<span class="rg"></span><svg viewBox="0 0 40 48"><path d="M20 2 L36 8 V22 C36 34 28 42 20 46 C12 42 4 34 4 22 V8Z" fill="var(--k)"/><path d="M12 24 L18 30 L29 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+plug:()=>`<svg viewBox="0 0 140 60"><g class="L"><path d="M0 30 H40" stroke="#9aa0ad" stroke-width="4"/><rect x="40" y="18" width="22" height="24" rx="5" fill="var(--k)"/><path d="M62 24 H70 M62 36 H70" stroke="#1d1f27" stroke-width="3"/></g><g class="R"><path d="M100 30 H140" stroke="#9aa0ad" stroke-width="4"/><rect x="74" y="16" width="26" height="28" rx="6" fill="#1d1f27"/></g><g class="spk"><path d="M72 6 L74 14 M80 4 L78 13 M64 6 L68 13" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"/></g></svg>`,
+paper:()=>`<div class="w"><div class="t"></div><div class="ln l"></div><div class="ln hl" style="width:80%"></div><div class="ln m"></div><div class="ln l"></div><div class="ref"><i>[1]</i><i>[2]</i></div></div>`,
+price:()=>`<div class="w"><div class="ln s" style="margin:auto"></div><b>무료</b><div class="ln"></div></div><div class="w mid"><div class="ln k s" style="margin:auto"></div><b>추천</b><div class="ln"></div><div class="ln"></div></div><div class="w"><div class="ln s" style="margin:auto"></div><b>프로</b><div class="ln"></div></div>`,
+map:()=>`<div class="w"><svg viewBox="0 0 140 80" preserveAspectRatio="none"><path d="M0 60 C30 50 40 70 70 55 S110 30 140 40" stroke="#d3e3cb" stroke-width="10" fill="none"/><path class="route" d="M18 62 C40 30 70 70 96 34 L118 22" stroke="var(--k)" stroke-width="3" fill="none"/><circle cx="18" cy="62" r="4" fill="var(--k)"/><g class="pin"><path d="M118 8 C110 8 108 16 112 20 L118 28 L124 20 C128 16 126 8 118 8Z" fill="#1d1f27"/><circle cx="118" cy="15" r="2.5" fill="#fff"/></g></svg></div>`,
+phone:()=>`<div class="ph"><div class="scr"><div class="hb"></div><div class="row"></div><div class="row"></div><div class="row" style="width:70%"></div></div><span class="tap"></span></div>`,
+};
+const RULES=[[/figma/,"figma"],[/caption|자막/,"caption"],[/maps/,"map"],[/speech/,"audio"],[/remotion|hyperframes|sora|video|slideshow|higgsfield|figma-to/,"video"],
+[/imagegen|canvas|algorithmic|gif/,"image"],[/pptx|slides/,"slides"],[/xlsx|spreadsheet|sheets/,"sheet"],[/pdf/,"pdf"],
+[/animat|motion/,"motion"],[/frontend|web-design|high-end|develop-web-game|react-components|shadcn|pick-ui|web-artifacts|site-arch/,"browser"],
+[/design|theme|brand|ui-ux|taste|impeccable|emil|apple|enhance-prompt|stitch/,"palette"],[/mobile|native|expo|sleek/,"phone"],
+[/deploy|netlify|wrangler/,"deploy"],[/supabase|prisma|neon|postgres|datasets/,"db"],[/jupyter/,"notebook"],
+[/transformers|model|gemini|vertex|hf-cli|hugging/,"neural"],[/paper|reproduction|repo-intake/,"paper"],
+[/ab-testing/,"ab"],[/test|verification|tdd|playwright|-ci/,"test"],[/bug|debug|diagnos/,"bug"],[/git|worktree|branch|^pr$|commit|pre-commit/,"git"],
+[/caveman|compress|cavecrew/,"compress"],[/guardrail|safe|stripe/,"shield"],[/mcp|^ai-sdk|agents-sdk|claude-api/,"plug"],
+[/ab-testing/,"ab"],[/seo|analytics|cro/,"chart"],[/find-skills|research|ask-matt|wayfinder|zoom-out/,"search"],
+[/email/,"email"],[/pricing/,"price"],[/calendar/,"calendar"],[/meeting|minutes/,"meeting"],
+[/ticket|triage|linear|spec-to|to-spec|to-prd/,"kanban"],[/handoff/,"handoff"],
+[/plan|execut|implement|workflow|wizard|setup|finishing|scaffold|retro|deep-modules/,"steps"],
+[/grill|question|loop-me|wait-what|teach|brainstorm/,"chat"],[/skill|template|writing-for-agents|agents-md/,"skill"],
+[/agent|parallel|browser/,"agents"],[/social|copy|ad-creative|content|marketing|psychology|ideas|product-marketing/,"social"],
+[/writing|internal-comms|doc|knowledge|notion|lark/,"doc"],[/code|architecture|domain|codebase|shoehorn|turborepo|next|react|composition|cloud-solution|azure/,"code"],
+[/cli|gws|cloudflare/,"term"]];
+const DEF={off:"skill",think:"chat",write:"doc",dev:"code",web:"browser",media:"video",mkt:"social",agent:"agents",work:"kanban",ai:"neural",off2:"term"};
+const SCN=R.map(r=>{const s=r[0];for(const [re,k] of RULES)if(re.test(s))return k;return DEF[r[2]]});
+const scene=i=>`<div class="sc s-${SCN[i]}">${SC[SCN[i]](R[i])}</div>`;
+document.body.innerHTML=scene(Number(location.hash.slice(1)))</script>
